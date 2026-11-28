@@ -50,7 +50,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.592.0fa2840</span>
+   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.593.84fa354</span>
    </div>
   </td>
  </tr>
