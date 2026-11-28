@@ -13,9 +13,9 @@
 #include <QSettings>
 #include <QSignalSpy>
 
-#include "isettings.h"
-#include "settings.h"
-#include "settingslistener.h"
+
+#include <Settings/settings.h>
+#include <Settings/settingslistener.h>
 
 using namespace QuasarAppUtils;
 

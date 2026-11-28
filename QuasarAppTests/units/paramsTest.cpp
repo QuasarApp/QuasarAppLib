@@ -9,7 +9,7 @@
 
 #include <QStringList>
 
-#include "params.h"
+#include <Params/params.h>
 
 using namespace QuasarAppUtils;
 

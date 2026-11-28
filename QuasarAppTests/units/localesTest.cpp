@@ -9,7 +9,8 @@
 
 #include <QLocale>
 
-#include "locales.h"
+#include <Locales/locales.h>
+
 
 #ifndef QA_TEST_LANGUAGES_DIR
 #define QA_TEST_LANGUAGES_DIR ""
