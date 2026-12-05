@@ -1,15 +1,15 @@
 <map id="Test" name="Test">
-<area shape="rect" id="Node000001" title="The Test class is the base class of all unit tests of the QuasarAppLib test suite...." alt="" coords="596,5,670,122"/>
-<area shape="rect" id="Node000002" href="$classConfigTest.html" title="The ConfigTest class tests the QuasarAppUtils::Config class: the command&#45;line parsing through the Par..." alt="" coords="5,204,208,500"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="579,68,506,76,411,92,362,106,313,123,265,145,222,172,186,206,182,202,219,168,263,141,311,118,360,101,410,87,505,70,584,65"/>
-<area shape="rect" id="Node000003" href="$classGlobalUtilsTest.html" title="The GlobalUtilsTest class test the global utility functions of the QuasarAppUtils namespace (randomAr..." alt="" coords="232,248,398,455"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="580,80,542,95,497,115,452,141,411,172,381,209,356,250,352,247,376,206,408,168,449,136,495,110,540,90,585,77"/>
-<area shape="rect" id="Node000004" href="$classLocalesTest.html" title="The LocalesTest class test the QuasarAppUtils::Locales class (translations loading,..." alt="" coords="422,260,613,444"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="607,134,556,261,552,258,603,138"/>
-<area shape="rect" id="Node000005" href="$classOptionDataTest.html" title="The OptionDataTest class test the QuasarAppUtils::OptionData class (option data storage,..." alt="" coords="638,248,862,455"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="664,134,711,250,706,248,661,139"/>
-<area shape="rect" id="Node000006" href="$classParamsTest.html" title="The ParamsTest class test the QuasarAppUtils::Params class (command line parameters parsing,..." alt="" coords="885,170,1078,533"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="685,75,730,89,779,109,830,135,875,168,888,182,882,181,872,172,827,140,777,114,728,94,685,80"/>
-<area shape="rect" id="Node000007" href="$classSettingsTest.html" title="The SettingsTest class test the QuasarAppUtils::Settings and QuasarAppUtils::ISettings classes (servi..." alt="" coords="1102,204,1269,500"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="685,69,785,84,904,105,1015,134,1059,150,1091,168,1125,205,1120,203,1088,172,1057,155,1014,139,903,111,784,89,686,74"/>
+<area shape="rect" id="Node000001" title="The Test class is the base class of all unit tests of the QuasarAppLib test suite...." alt="" coords="600,5,674,122"/>
+<area shape="rect" id="Node000002" href="$classConfigTest.html" title="The ConfigTest class tests the QuasarAppUtils::Config class: the command&#45;line parsing through the Par..." alt="" coords="5,221,208,516"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="583,67,508,74,413,91,363,104,313,122,265,144,222,172,197,195,175,222,170,219,193,192,219,168,263,140,311,117,361,99,412,85,508,69,588,64"/>
+<area shape="rect" id="Node000003" href="$classGlobalUtilsTest.html" title="The GlobalUtilsTest class test the global utility functions of the QuasarAppUtils namespace (randomAr..." alt="" coords="232,266,398,472"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="584,79,545,94,499,114,453,139,411,172,376,217,350,267,346,264,372,214,408,168,450,135,497,109,544,89,589,76"/>
+<area shape="rect" id="Node000004" href="$classLocalesTest.html" title="The LocalesTest class test the QuasarAppUtils::Locales class (translations loading,..." alt="" coords="422,277,613,461"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="611,134,556,278,551,275,607,138"/>
+<area shape="rect" id="Node000005" href="$classOptionsParserTest.html" title="The OptionsParserTest class tests the QuasarAppUtils::Params command line options parser that is base..." alt="" coords="637,170,880,567"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="667,134,682,171,677,170,665,139"/>
+<area shape="rect" id="Node000006" href="$classParamsTest.html" title="The ParamsTest class test the QuasarAppUtils::Params class (command line parameters parsing,..." alt="" coords="905,187,1098,550"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="688,73,737,86,790,106,845,133,894,168,912,188,907,187,890,172,842,138,788,111,735,91,689,78"/>
+<area shape="rect" id="Node000007" href="$classSettingsTest.html" title="The SettingsTest class test the QuasarAppUtils::Settings and QuasarAppUtils::ISettings classes (servi..." alt="" coords="1122,221,1289,516"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="689,68,792,82,916,104,1032,132,1078,149,1111,168,1136,192,1156,222,1151,220,1132,195,1108,172,1076,154,1031,137,915,109,791,87,690,74"/>
 </map>

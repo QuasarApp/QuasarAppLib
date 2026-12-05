@@ -1,0 +1,12 @@
+<map id="OptionsParserTest::testHelpGeneration" name="OptionsParserTest::testHelpGeneration">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,75,154,119"/>
+<area shape="rect" id="Node000002" href="$classQuasarAppUtils_1_1Params.html#a90ad970253281912e93be3c6fad57027" title="getHelp This method returns the complete help message of the current parsing context,..." alt="" coords="202,5,380,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,72,208,54,204,57,151,76"/>
+<area shape="rect" id="Node000003" href="$classQuasarAppUtils_1_1Params.html#adc67890b5d0ad2def68f03959a6ff119" title="getHelpOfInputOptions This method returns the help message about the options that were used on the co..." alt="" coords="202,75,380,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,94,188,96,183,98,154,100"/>
+<area shape="rect" id="Node000004" href="$classQuasarAppUtils_1_1Params.html#a57983ce0b0cdc9fc204582f61165f654" title="parseParams Parse input data of started application." alt="" coords="202,168,380,213"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="132,117,227,160,222,162,131,122"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="251,166,249,158,256,149,270,143,291,141,314,144,329,153,324,153,312,149,291,147,271,149,259,153,254,159,255,169"/>
+<area shape="rect" id="Node000005" href="$classQuasarAppUtils_1_1Params.html#a18fb620617dba5006969bfba9fb2cc6c" title="positionalArguments This method returns the positional arguments of the last parseParams call in the ..." alt="" coords="428,168,606,213"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="380,188,415,190,409,190,381,193"/>
+</map>

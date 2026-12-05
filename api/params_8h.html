@@ -50,7 +50,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.597.045a49a</span>
+   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.602.93d1c8c</span>
    </div>
   </td>
  </tr>
@@ -120,31 +120,30 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('params_8h.html
 <div class="contents">
 <div class="textblock"><code>#include &lt;QMap&gt;</code><br />
 <code>#include &lt;QVariant&gt;</code><br />
+<code>#include &lt;QCommandLineOption&gt;</code><br />
+<code>#include &lt;QList&gt;</code><br />
+<code>#include &lt;QString&gt;</code><br />
 <code>#include &quot;<a class="el" href="quasarapp__global_8h_source.html">Core/quasarapp_global.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="helpdata_8h_source.html">HelpData/helpdata.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="optiondata_8h_source.html">OptionData/optiondata.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for params.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="params_8h__incl.png" border="0" usemap="#asrc_2Params_2params_8h" loading="lazy" alt=""/></div>
 <map name="asrc_2Params_2params_8h" id="asrc_2Params_2params_8h">
-<area shape="rect" title=" " alt="" coords="65,5,222,33"/>
-<area shape="rect" title=" " alt="" coords="30,232,89,260"/>
-<area shape="poly" title=" " alt="" coords="83,36,48,54,32,67,19,82,12,99,9,116,13,153,27,189,44,219,39,220,22,191,8,155,3,116,7,97,15,80,28,63,46,49,86,31"/>
-<area shape="rect" title=" " alt="" coords="29,81,106,109"/>
-<area shape="poly" title=" " alt="" coords="129,36,94,72,90,69,131,31"/>
-<area shape="rect" href="quasarapp__global_8h.html" title=" " alt="" coords="180,232,363,260"/>
-<area shape="poly" title=" " alt="" coords="222,28,314,48,352,62,376,79,386,99,387,119,381,139,370,159,339,196,304,225,301,221,335,192,366,156,377,137,382,119,381,100,372,83,350,67,313,53,223,33"/>
-<area shape="rect" href="helpdata_8h.html" title=" " alt="" coords="73,157,228,184"/>
-<area shape="poly" title=" " alt="" coords="145,31,152,141,146,140,143,36"/>
-<area shape="rect" href="optiondata_8h.html" title=" " alt="" coords="181,81,362,109"/>
-<area shape="poly" title=" " alt="" coords="166,31,238,72,233,74,167,36"/>
-<area shape="rect" title=" " alt="" coords="206,308,337,336"/>
-<area shape="poly" title=" " alt="" coords="273,259,274,294,269,291,270,262"/>
-<area shape="poly" title=" " alt="" coords="132,187,89,224,86,220,136,183"/>
-<area shape="poly" title=" " alt="" coords="172,182,240,223,235,225,171,188"/>
-<area shape="poly" title=" " alt="" coords="273,107,274,217,269,216,270,111"/>
-<area shape="poly" title=" " alt="" coords="248,111,186,151,183,146,252,107"/>
+<area shape="rect" title=" " alt="" coords="263,5,420,33"/>
+<area shape="rect" title=" " alt="" coords="5,81,65,109"/>
+<area shape="poly" title=" " alt="" coords="278,36,81,83,79,78,279,31"/>
+<area shape="rect" title=" " alt="" coords="88,81,166,109"/>
+<area shape="poly" title=" " alt="" coords="301,35,181,78,179,73,305,32"/>
+<area shape="rect" title=" " alt="" coords="190,81,358,109"/>
+<area shape="poly" title=" " alt="" coords="332,32,298,72,294,67,327,35"/>
+<area shape="rect" title=" " alt="" coords="382,81,437,109"/>
+<area shape="poly" title=" " alt="" coords="355,31,390,70,385,69,353,36"/>
+<area shape="rect" title=" " alt="" coords="460,81,530,109"/>
+<area shape="poly" title=" " alt="" coords="369,31,457,74,451,74,369,36"/>
+<area shape="rect" href="quasarapp__global_8h.html" title=" " alt="" coords="553,81,736,109"/>
+<area shape="poly" title=" " alt="" coords="396,31,578,76,572,77,396,36"/>
+<area shape="rect" title=" " alt="" coords="579,157,710,184"/>
+<area shape="poly" title=" " alt="" coords="646,107,646,143,642,139,642,111"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -152,22 +151,24 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="params_8h__dep__incl.png" border="0" usemap="#asrc_2Params_2params_8hdep" loading="lazy" alt=""/></div>
 <map name="asrc_2Params_2params_8hdep" id="asrc_2Params_2params_8hdep">
-<area shape="rect" title=" " alt="" coords="311,5,468,33"/>
-<area shape="rect" href="configTest_8cpp.html" title=" " alt="" coords="157,174,318,218"/>
-<area shape="poly" title=" " alt="" coords="293,24,216,30,133,40,63,58,37,69,19,83,9,101,11,116,22,131,41,144,95,165,159,181,154,183,93,170,38,148,18,135,6,118,4,100,15,79,34,65,61,53,132,35,215,25,298,21"/>
-<area shape="rect" href="paramsTest_8cpp.html" title=" " alt="" coords="30,81,191,126"/>
-<area shape="poly" title=" " alt="" coords="328,40,186,83,184,78,332,36"/>
-<area shape="rect" href="quasarapp_8h.html" title=" " alt="" coords="215,90,374,117"/>
-<area shape="poly" title=" " alt="" coords="365,42,311,91,308,87,360,45"/>
-<area shape="rect" href="params_8cpp.html" title=" " alt="" coords="398,90,570,117"/>
-<area shape="poly" title=" " alt="" coords="417,41,472,89,466,89,415,46"/>
-<area shape="rect" href="config_8h.html" title=" " alt="" coords="594,90,747,117"/>
-<area shape="poly" title=" " alt="" coords="449,35,628,88,623,90,449,40"/>
-<area shape="rect" href="qalogger_8cpp.html" title=" " alt="" coords="771,90,933,117"/>
-<area shape="poly" title=" " alt="" coords="483,32,759,78,799,89,794,89,758,84,483,37"/>
-<area shape="poly" title=" " alt="" coords="605,121,583,128,319,182,318,177,582,123,600,122"/>
-<area shape="rect" href="config_8cpp.html" title=" " alt="" coords="587,182,754,210"/>
-<area shape="poly" title=" " alt="" coords="672,131,673,183,668,180,669,134"/>
+<area shape="rect" title=" " alt="" coords="409,5,566,33"/>
+<area shape="rect" href="configTest_8cpp.html" title=" " alt="" coords="255,174,416,218"/>
+<area shape="poly" title=" " alt="" coords="392,28,168,49,71,65,39,74,22,83,13,96,9,109,9,119,14,129,35,147,69,161,112,172,160,180,257,191,252,192,159,185,111,177,67,166,32,151,9,132,4,121,3,108,8,94,19,79,37,69,70,59,167,44,394,24"/>
+<area shape="rect" href="optionsParserTest_8cpp.html" title=" " alt="" coords="32,81,199,126"/>
+<area shape="poly" title=" " alt="" coords="410,39,211,84,200,86,198,81,209,78,414,35"/>
+<area shape="rect" href="paramsTest_8cpp.html" title=" " alt="" coords="223,81,384,126"/>
+<area shape="poly" title=" " alt="" coords="446,39,353,83,351,78,441,41"/>
+<area shape="rect" href="quasarapp_8h.html" title=" " alt="" coords="408,90,567,117"/>
+<area shape="poly" title=" " alt="" coords="489,47,490,91,485,88,486,51"/>
+<area shape="rect" href="params_8cpp.html" title=" " alt="" coords="591,90,763,117"/>
+<area shape="poly" title=" " alt="" coords="532,37,649,89,644,89,531,42"/>
+<area shape="rect" href="config_8h.html" title=" " alt="" coords="787,90,940,117"/>
+<area shape="poly" title=" " alt="" coords="567,34,776,78,812,89,807,89,775,84,567,39"/>
+<area shape="rect" href="qalogger_8cpp.html" title=" " alt="" coords="964,90,1125,117"/>
+<area shape="poly" title=" " alt="" coords="582,28,754,48,952,78,993,89,988,89,951,84,754,54,582,33"/>
+<area shape="poly" title=" " alt="" coords="799,121,776,128,583,162,417,187,416,181,582,157,775,123,794,122"/>
+<area shape="rect" href="config_8cpp.html" title=" " alt="" coords="780,182,947,210"/>
+<area shape="poly" title=" " alt="" coords="865,131,865,184,861,180,861,134"/>
 </map>
 </div>
 </div>
@@ -175,6 +176,8 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:QuasarAppUtils_3A_3APositionalArgument" id="r_QuasarAppUtils_3A_3APositionalArgument"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structQuasarAppUtils_1_1PositionalArgument.html">QuasarAppUtils::PositionalArgument</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="structQuasarAppUtils_1_1PositionalArgument.html" title="The PositionalArgument struct describes a positional argument of the application for the Params::pars...">PositionalArgument</a> struct describes a positional argument of the application for the <a class="el" href="classQuasarAppUtils_1_1Params.html#a57983ce0b0cdc9fc204582f61165f654" title="parseParams Parse input data of started application.">Params::parseParams</a> methods and for the help message generation. It is the QuasarAppLib equivalent of the standard Qt QCommandLineParser::addPositionalArgument(name, description, syntax) method (the Qt QCommandLineParser::PositionalArgument type is not a public type in Qt 6, so the positional arguments are described with this struct).  <a href="structQuasarAppUtils_1_1PositionalArgument.html#details">More...</a><br /></td></tr>
 <tr class="memitem:QuasarAppUtils_3A_3AParams" id="r_QuasarAppUtils_3A_3AParams"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classQuasarAppUtils_1_1Params.html">QuasarAppUtils::Params</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classQuasarAppUtils_1_1Params.html" title="The Params class Contains functions for working with input arguments and logs. This Class support nex...">Params</a> class Contains functions for working with input arguments and logs. This Class support next commandline arguments.  <a href="classQuasarAppUtils_1_1Params.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -209,7 +212,7 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="params_8h_source.html#l00040">40</a> of file <a class="el" href="params_8h_source.html">params.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="params_8h_source.html#l00060">60</a> of file <a class="el" href="params_8h_source.html">params.h</a>.</p>
 
 </div>
 </div>

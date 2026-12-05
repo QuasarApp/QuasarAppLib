@@ -1,0 +1,19 @@
+<map id="QuasarAppUtils::Params::availableArguments" name="QuasarAppUtils::Params::availableArguments">
+<area shape="rect" id="Node000001" title="availableArguments This method return list of the available arguments of QuasarAppLibrary" alt="" coords="735,75,914,119"/>
+<area shape="rect" id="Node000002" href="$classQuasarAppUtils_1_1Params.html#a0397b238ee028b3a869b5e67f3b79420" title="parseParams Parse input data of started application." alt="" coords="484,5,663,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="723,70,657,53,657,48,729,70"/>
+<area shape="rect" id="Node000003" href="$classParamsTest.html#acf9c22b434cdf391b7fb3315cf4d15f2" title=" " alt="" coords="480,75,668,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="717,97,669,100,668,94,723,97"/>
+<area shape="rect" id="Node000006" href="$classOptionsParserTest.html#a1804d323ec9e94e2d619ed0044058d0d" title=" " alt="" coords="460,144,687,189"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="729,124,658,146,657,141,723,125"/>
+<area shape="rect" id="Node000004" href="$classParamsTest.html#a71a68e734f87bab0d01be3d9890143cc" title=" " alt="" coords="263,39,391,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="461,78,392,67,392,62,467,77"/>
+<area shape="rect" id="Node000005" href="$classParamsTest.html#ae9a679a6788a3a44285be6a07b7e8690" title=" " alt="" coords="5,76,194,104"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="463,98,194,94,194,89,466,93"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="245,67,189,78,187,73,250,65"/>
+<area shape="rect" id="Node000007" href="$classOptionsParserTest.html#ad3ccf9c8c913b5d4c6b5253bb72127d1" title=" " alt="" coords="242,144,412,172"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="442,162,412,164,412,158,447,162"/>
+<area shape="rect" id="Node000008" href="$classOptionsParserTest.html#ad50504c336095196188aec65a9e67467" title=" " alt="" coords="25,151,174,195"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="447,181,412,186,327,189,242,186,174,182,174,177,242,181,327,184,412,181,442,182"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="223,165,174,171,174,166,229,164"/>
+</map>

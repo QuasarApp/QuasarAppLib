@@ -50,7 +50,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.597.045a49a</span>
+   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.602.93d1c8c</span>
    </div>
   </td>
  </tr>
@@ -135,33 +135,34 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('config_8h_sour
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;QMap&gt;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;QString&gt;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;QVariant&gt;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceQuasarAppUtils.html">QuasarAppUtils</a> {</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
-<div class="foldopen" id="foldopen00069" data-start="{" data-end="};">
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classQuasarAppUtils_1_1Config.html">   69</a></span><span class="keyword">class </span><a class="code hl_define" href="quasarapp__global_8h.html#a06f98c637ee497b9316a86d9f7386dbd">QUASARAPPSHARED_EXPORT</a> <a class="code hl_function" href="classQuasarAppUtils_1_1Config.html#a1cb572b79e20e3f980ab9a08653318cf">Config</a>: <span class="keyword">public</span> <a class="code hl_function" href="classQuasarAppUtils_1_1Settings.html#a8cdcf065cfadef07a1e89bb1aaf609ed">Settings</a></div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>{</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <a class="code hl_function" href="classQuasarAppUtils_1_1Config.html#a1cb572b79e20e3f980ab9a08653318cf">Config</a>(<span class="keywordtype">int</span> argc, <span class="keyword">const</span> <span class="keywordtype">char</span>* argv[], <span class="keyword">const</span> <a class="code hl_typedef" href="namespaceQuasarAppUtils.html#a4957824273fa839f8afdc25dcebef67e">OptionsDataList</a>&amp; options = {});</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">const</span> QMap&lt;QString, QString&gt;&amp; <a class="code hl_function" href="classQuasarAppUtils_1_1Config.html#a567414a393eb0110f9ece0f8e0ffea89">commandLineArgs</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    QVariant <a class="code hl_function" href="classQuasarAppUtils_1_1Config.html#a5dcba8d00b27964652810d219ae5ec25">getValueImplementation</a>(<span class="keyword">const</span> QString&amp; key, <span class="keyword">const</span> QVariant&amp; def) <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    QMap&lt;QString, QString&gt; _paramsMap;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>};</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;QCommandLineOption&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;QList&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceQuasarAppUtils.html">QuasarAppUtils</a> {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="foldopen" id="foldopen00072" data-start="{" data-end="};">
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classQuasarAppUtils_1_1Config.html">   72</a></span><span class="keyword">class </span><a class="code hl_define" href="quasarapp__global_8h.html#a06f98c637ee497b9316a86d9f7386dbd">QUASARAPPSHARED_EXPORT</a> <a class="code hl_function" href="classQuasarAppUtils_1_1Config.html#a54741e39b43aceee1f85b31b76fbc677">Config</a>: <span class="keyword">public</span> <a class="code hl_function" href="classQuasarAppUtils_1_1Settings.html#a8cdcf065cfadef07a1e89bb1aaf609ed">Settings</a></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>{</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_function" href="classQuasarAppUtils_1_1Config.html#a54741e39b43aceee1f85b31b76fbc677">Config</a>(<span class="keywordtype">int</span> argc, <span class="keyword">const</span> <span class="keywordtype">char</span>* argv[], <span class="keyword">const</span> QList&lt;QCommandLineOption&gt;&amp; options = {});</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keyword">const</span> QMap&lt;QString, QString&gt;&amp; <a class="code hl_function" href="classQuasarAppUtils_1_1Config.html#a567414a393eb0110f9ece0f8e0ffea89">commandLineArgs</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    QVariant <a class="code hl_function" href="classQuasarAppUtils_1_1Config.html#a5dcba8d00b27964652810d219ae5ec25">getValueImplementation</a>(<span class="keyword">const</span> QString&amp; key, <span class="keyword">const</span> QVariant&amp; def) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    QMap&lt;QString, QString&gt; _paramsMap;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>};</div>
 </div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>}</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="preprocessor">#endif </span><span class="comment">// CONFIG_H</span></div>
-<div class="ttc" id="aclassQuasarAppUtils_1_1Config_html_a1cb572b79e20e3f980ab9a08653318cf"><div class="ttname"><a href="classQuasarAppUtils_1_1Config.html#a1cb572b79e20e3f980ab9a08653318cf">QuasarAppUtils::Config::Config</a></div><div class="ttdeci">Config(int argc, const char *argv[], const OptionsDataList &amp;options={})</div><div class="ttdoc">Config This is the main constructor of the Config object. It parses the argv command-line arguments w...</div><div class="ttdef"><b>Definition</b> <a href="config_8cpp_source.html#l00014">config.cpp:14</a></div></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="preprocessor">#endif </span><span class="comment">// CONFIG_H</span></div>
+<div class="ttc" id="aclassQuasarAppUtils_1_1Config_html_a54741e39b43aceee1f85b31b76fbc677"><div class="ttname"><a href="classQuasarAppUtils_1_1Config.html#a54741e39b43aceee1f85b31b76fbc677">QuasarAppUtils::Config::Config</a></div><div class="ttdeci">Config(int argc, const char *argv[], const QList&lt; QCommandLineOption &gt; &amp;options={})</div><div class="ttdoc">Config This is the main constructor of the Config object. It parses the argv command-line arguments w...</div><div class="ttdef"><b>Definition</b> <a href="config_8cpp_source.html#l00014">config.cpp:14</a></div></div>
 <div class="ttc" id="aclassQuasarAppUtils_1_1Config_html_a567414a393eb0110f9ece0f8e0ffea89"><div class="ttname"><a href="classQuasarAppUtils_1_1Config.html#a567414a393eb0110f9ece0f8e0ffea89">QuasarAppUtils::Config::commandLineArgs</a></div><div class="ttdeci">const QMap&lt; QString, QString &gt; &amp; commandLineArgs() const</div><div class="ttdoc">commandLineArgs This method returns the snapshot of the command-line arguments that had been read by ...</div><div class="ttdef"><b>Definition</b> <a href="config_8cpp_source.html#l00031">config.cpp:31</a></div></div>
 <div class="ttc" id="aclassQuasarAppUtils_1_1Config_html_a5dcba8d00b27964652810d219ae5ec25"><div class="ttname"><a href="classQuasarAppUtils_1_1Config.html#a5dcba8d00b27964652810d219ae5ec25">QuasarAppUtils::Config::getValueImplementation</a></div><div class="ttdeci">QVariant getValueImplementation(const QString &amp;key, const QVariant &amp;def) override</div><div class="ttdoc">getValueImplementation This method returns the value of the key setting. The value is resolved with t...</div><div class="ttdef"><b>Definition</b> <a href="config_8cpp_source.html#l00035">config.cpp:35</a></div></div>
 <div class="ttc" id="aclassQuasarAppUtils_1_1Settings_html_a8cdcf065cfadef07a1e89bb1aaf609ed"><div class="ttname"><a href="classQuasarAppUtils_1_1Settings.html#a8cdcf065cfadef07a1e89bb1aaf609ed">QuasarAppUtils::Settings::Settings</a></div><div class="ttdeci">Settings(QSettings::Format format=QSettings::IniFormat)</div><div class="ttdoc">Settings This is the main constructor of the Settings object.</div><div class="ttdef"><b>Definition</b> <a href="settings_8cpp_source.html#l00016">settings.cpp:16</a></div></div>
 <div class="ttc" id="anamespaceQuasarAppUtils_html"><div class="ttname"><a href="namespaceQuasarAppUtils.html">QuasarAppUtils</a></div><div class="ttdoc">The QuasarAppUtils namespace contains the base functions for all applications of the QuasarApp group....</div><div class="ttdef"><b>Definition</b> <a href="configTest_8h_source.html#l00015">configTest.h:15</a></div></div>
-<div class="ttc" id="anamespaceQuasarAppUtils_html_a4957824273fa839f8afdc25dcebef67e"><div class="ttname"><a href="namespaceQuasarAppUtils.html#a4957824273fa839f8afdc25dcebef67e">QuasarAppUtils::OptionsDataList</a></div><div class="ttdeci">QMultiHash&lt; QString, OptionData &gt; OptionsDataList</div><div class="ttdoc">OptionsList is Hash map of the OptionData items. Where the key it is group name and value it is optio...</div><div class="ttdef"><b>Definition</b> <a href="optiondata_8h_source.html#l00150">optiondata.h:150</a></div></div>
 <div class="ttc" id="aparams_8h_html"><div class="ttname"><a href="params_8h.html">params.h</a></div></div>
 <div class="ttc" id="aquasarapp__global_8h_html"><div class="ttname"><a href="quasarapp__global_8h.html">quasarapp_global.h</a></div></div>
 <div class="ttc" id="aquasarapp__global_8h_html_a06f98c637ee497b9316a86d9f7386dbd"><div class="ttname"><a href="quasarapp__global_8h.html#a06f98c637ee497b9316a86d9f7386dbd">QUASARAPPSHARED_EXPORT</a></div><div class="ttdeci">#define QUASARAPPSHARED_EXPORT</div><div class="ttdef"><b>Definition</b> <a href="quasarapp__global_8h_source.html#l00011">quasarapp_global.h:11</a></div></div>

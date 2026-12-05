@@ -6,8 +6,8 @@ var classParamsTest =
     [ "testAvailableArguments", "classParamsTest.html#acf9c22b434cdf391b7fb3315cf4d15f2", null ],
     [ "testClearParsedData", "classParamsTest.html#a8f50f583676bb230ed5795788959a575", null ],
     [ "testCustomOptions", "classParamsTest.html#a5ce0fc2ce59b27bb893c114fb8449600", null ],
-    [ "testDeprecatedOption", "classParamsTest.html#a2bff349262ab8684d93494528d8a785d", null ],
     [ "testExecutablePath", "classParamsTest.html#a1a0163a125fd3e1d7b7c9ecc8a1e093e", null ],
+    [ "testFlagOption", "classParamsTest.html#a2217f0139a14d166ef86535ec9baadd4", null ],
     [ "testHelp", "classParamsTest.html#ac5aa0195659cda13c53588c08f534902", null ],
     [ "testMissingValue", "classParamsTest.html#afb1d2d150f45252c7f32c591cd899cba", null ],
     [ "testParseParamsAliasNames", "classParamsTest.html#a3aa5d843c3c65c5c7e48616015ca487a", null ],
@@ -20,7 +20,6 @@ var classParamsTest =
     [ "testParseParamsPositionalArguments", "classParamsTest.html#a8ebfa5331d6318394aa7c18279267371", null ],
     [ "testParseParamsUnknownOption", "classParamsTest.html#a06998e4cf74d32fcc7103110e248d566", null ],
     [ "testParseParamsValueLookingLikeOption", "classParamsTest.html#aeec4b41c525f0fcfe938bf66b40879f7", null ],
-    [ "testRemovedOption", "classParamsTest.html#a5beb25d672007374c26c0a5bce66da3d", null ],
     [ "testSetEnable", "classParamsTest.html#aaed67da26102d8edd7934ee8ea69d396", null ],
     [ "testSetGetArg", "classParamsTest.html#a62973f19206a4b6f76f9da490aeccfb5", null ],
     [ "testVerboseParsing", "classParamsTest.html#aaf825acc0dfb4a2826cef4ac5d507c28", null ]

@@ -1,5 +1,6 @@
 var params_8h =
 [
+    [ "QuasarAppUtils::PositionalArgument", "structQuasarAppUtils_1_1PositionalArgument.html", "structQuasarAppUtils_1_1PositionalArgument" ],
     [ "QuasarAppUtils::Params", "classQuasarAppUtils_1_1Params.html", "classQuasarAppUtils_1_1Params" ],
     [ "DEFAULT_VERBOSE_LVL", "params_8h.html#a70d69fb39cc0f1e18ec919b64c6bacba", null ],
     [ "QuasarAppUtils::VerboseLvl", "namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092", [

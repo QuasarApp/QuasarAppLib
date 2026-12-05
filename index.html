@@ -331,6 +331,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migration-note-optiondata-was-removed-issue-85" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration note: OptionData was removed (issue #85)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-qt-way-of-the-command-line-parsing-positional-arguments-and-the-context-dependent-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Qt way of the command line parsing: positional arguments and the context dependent help
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#build" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -481,6 +503,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migration-note-optiondata-was-removed-issue-85" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration note: OptionData was removed (issue #85)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-qt-way-of-the-command-line-parsing-positional-arguments-and-the-context-dependent-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Qt way of the command line parsing: positional arguments and the context dependent help
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#build" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -600,14 +644,74 @@ command-line parsing logic is already implemented in the Params module.</p>
 <span class="n">QCoreApplication</span><span class="o">::</span><span class="n">setApplicationName</span><span class="p">(</span><span class="s">&quot;MyApp&quot;</span><span class="p">);</span>
 <span class="n">QCoreApplication</span><span class="o">::</span><span class="n">setOrganizationName</span><span class="p">(</span><span class="s">&quot;MyOrg&quot;</span><span class="p">);</span>
 
-<span class="n">OptionsDataList</span><span class="w"> </span><span class="n">options</span><span class="p">;</span>
-<span class="n">options</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="s">&quot;Base Options&quot;</span><span class="p">,</span>
-<span class="w">               </span><span class="n">OptionData</span><span class="p">{{</span><span class="s">&quot;-verbose&quot;</span><span class="p">},</span><span class="w"> </span><span class="s">&quot;(level 1 - 3)&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Shows debug log&quot;</span><span class="p">});</span>
+<span class="n">QList</span><span class="o">&lt;</span><span class="n">QCommandLineOption</span><span class="o">&gt;</span><span class="w"> </span><span class="n">options</span><span class="p">;</span>
+<span class="n">options</span><span class="p">.</span><span class="n">append</span><span class="p">(</span><span class="n">QCommandLineOption</span><span class="p">(</span><span class="s">&quot;verbose&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;level&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Shows debug log&quot;</span><span class="p">));</span>
 
 <span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="nf">config</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
 
 <span class="c1">// command line &gt; config file &gt; default value</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="n">getValue</span><span class="p">(</span><span class="s">&quot;verbose&quot;</span><span class="p">).</span><span class="n">toInt</span><span class="p">();</span>
+</code></pre></div>
+<h3 id="migration-note-optiondata-was-removed-issue-85">Migration note: OptionData was removed (issue #85)<a class="headerlink" href="#migration-note-optiondata-was-removed-issue-85" title="Permanent link">&para;</a></h3>
+<p>The <code>QuasarAppUtils::OptionData</code> class and the <code>OptionsDataList</code> type were
+removed from the library. The command-line options are now described with
+the standard Qt <code>QCommandLineOption</code> class:</p>
+<ul>
+<li><code>QuasarAppUtils::Params::parseParams(...)</code> and the <code>Config</code> constructor
+  take a <code>QList&lt;QCommandLineOption&gt;</code> argument instead of an
+  <code>OptionsDataList</code>.</li>
+<li>The option names in <code>QCommandLineOption</code> must not start with a dash
+  (<code>QCommandLineOption("verbose", ...)</code>); the QuasarApp single dash form
+  (<code>-verbose</code>) on the command line and the standard Qt double dash form
+  (<code>--verbose</code>) are both accepted.</li>
+<li>An option without a value name (<code>QCommandLineOption("flag")</code>) is a
+  boolean flag that takes no value; an option with a value name
+  (<code>QCommandLineOption("file", "path", "The file")</code>) requires a value.</li>
+<li>The <code>deprecatedMsg</code> / <code>removed</code> states of the removed <code>OptionData</code> class
+  are no longer supported, and the option <code>example</code> string is no longer a
+  part of the generated help message.</li>
+</ul>
+<h3 id="the-qt-way-of-the-command-line-parsing-positional-arguments-and-the-context-dependent-help">The Qt way of the command line parsing: positional arguments and the context dependent help<a class="headerlink" href="#the-qt-way-of-the-command-line-parsing-positional-arguments-and-the-context-dependent-help" title="Permanent link">&para;</a></h3>
+<p>The <code>QuasarAppUtils::Params</code> class fully supports the standard Qt way of
+the command line parsing (the <code>QCommandLineParser</code> workflow, see the
+<a href="https://doc.qt.io/qt-6/qcommandlineparser.html#helpText">helpText example</a>
+of the Qt documentation):</p>
+<ul>
+<li>The <code>parseParams(...)</code> methods take an optional list of the positional
+  argument descriptions (the <code>QuasarAppUtils::PositionalArgument</code> struct,
+  the Qt <code>QCommandLineParser::addPositionalArgument</code> equivalent).</li>
+<li>The parsed positional arguments are available in the command line order
+  with the <code>Params::positionalArguments()</code> method (the
+  <code>QCommandLineParser::positionalArguments</code> equivalent); they are stored in
+  the params map with the empty value as before.</li>
+<li>The help message is generated with the Qt <code>QCommandLineParser::helpText()</code>
+  method: <code>Params::getHelp()</code> returns the complete help text of the current
+  parsing context (the usage line, the <code>Options:</code> section with all the
+  available options and the <code>Arguments:</code> section with the registered
+  positional arguments), exactly like the Qt help text.</li>
+<li>The help message is context dependent: it is regenerated on every
+  <code>parseParams</code> call, so the two step workflow of the Qt example (the first
+  parse collects the command positional argument, the second parse adds the
+  command specific options and positional arguments) works the same way as
+  with the raw <code>QCommandLineParser</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">// the first context: only the &quot;command&quot; positional argument is known.</span>
+<span class="k">const</span><span class="w"> </span><span class="n">QList</span><span class="o">&lt;</span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">PositionalArgument</span><span class="o">&gt;</span><span class="w"> </span><span class="n">commandArg</span><span class="p">{</span>
+<span class="w">    </span><span class="p">{</span><span class="s">&quot;command&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;The command to execute.&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">QString</span><span class="p">()}};</span>
+<span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Params</span><span class="o">::</span><span class="n">parseParams</span><span class="p">(</span><span class="n">QStringList</span><span class="p">{</span><span class="s">&quot;resize&quot;</span><span class="p">},</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="n">commandArg</span><span class="p">);</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Params</span><span class="o">::</span><span class="n">positionalArguments</span><span class="p">();</span>
+<span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">isEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">QString</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">first</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">command</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;resize&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// the second context: the resize specific option and argument,</span>
+<span class="w">    </span><span class="c1">// the help is regenerated for the new context.</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QList</span><span class="o">&lt;</span><span class="n">QCommandLineOption</span><span class="o">&gt;</span><span class="w"> </span><span class="n">resizeOptions</span><span class="p">{</span>
+<span class="w">        </span><span class="n">QCommandLineOption</span><span class="p">(</span><span class="s">&quot;size&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;New size.&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;new_size&quot;</span><span class="p">)};</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QList</span><span class="o">&lt;</span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">PositionalArgument</span><span class="o">&gt;</span><span class="w"> </span><span class="n">resizeArg</span><span class="p">{</span>
+<span class="w">        </span><span class="p">{</span><span class="s">&quot;resize&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Resize the object to a new size.&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;resize [resize_options]&quot;</span><span class="p">}};</span>
+<span class="w">    </span><span class="n">QuasarAppUtils</span><span class="o">::</span><span class="n">Params</span><span class="o">::</span><span class="n">parseParams</span><span class="p">(</span><span class="n">QStringList</span><span class="p">{</span><span class="s">&quot;resize&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;-size&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;100&quot;</span><span class="p">},</span>
+<span class="w">                                        </span><span class="n">resizeOptions</span><span class="p">,</span><span class="w"> </span><span class="n">resizeArg</span><span class="p">);</span>
+<span class="p">}</span>
 </code></pre></div>
 <h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h2>
 <ul>
@@ -627,7 +731,7 @@ command-line parsing logic is already implemented in the Params module.</p>
 the <code>QuasarAppTests/</code> directory (structure and naming follow the
 <code>HeartTests</code> suite of the <code>QuasarApp/Heart</code> repository): a single
 <code>QuasarAppTest</code> executable with per-module test classes in
-<code>QuasarAppTests/units/</code> (Params, Settings/ISettings, Locales, OptionData,
+<code>QuasarAppTests/units/</code> (Params, Settings/ISettings, Locales,
 GlobalUtils).</p>
 <p>The tests are registered with the QuasarApp CMake layer
 (<code>initTests()</code> + <code>addTests()</code>) and are enabled by the <code>QA_TESTS</code> CMake

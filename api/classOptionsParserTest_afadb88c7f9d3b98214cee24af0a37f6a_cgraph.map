@@ -1,0 +1,14 @@
+<map id="OptionsParserTest::testBooleanFlagOption" name="OptionsParserTest::testBooleanFlagOption">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,121,176,166"/>
+<area shape="rect" id="Node000002" href="$classQuasarAppUtils_1_1Params.html#aa8dd57b07fcc628278d337cf89c0b480" title="getArg return string value of a key if key is exits else return a def value. If a def value not defin..." alt="" coords="224,5,402,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,119,170,89,222,60,238,55,233,58,225,65,172,94,127,123"/>
+<area shape="rect" id="Node000003" href="$classQuasarAppUtils_1_1Params.html#a5052673f975054b444b03c374290a28b" title="isEndable This method check if enable a key argument." alt="" coords="224,75,402,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,123,210,118,206,120,177,128"/>
+<area shape="rect" id="Node000004" href="$classQuasarAppUtils_1_1Params.html#a57983ce0b0cdc9fc204582f61165f654" title="parseParams Parse input data of started application." alt="" coords="224,168,402,213"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="176,159,211,168,205,169,176,164"/>
+<area shape="rect" id="Node000006" href="$classQuasarAppUtils_1_1Params.html#ab0862f913658dc5ecbb52c7cc8a9e3d5" title="size This method return count of the all input arguments." alt="" coords="224,237,402,282"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="125,164,172,193,225,223,238,231,233,230,222,227,170,198,125,169"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="271,166,269,158,276,149,291,143,313,141,337,144,353,153,347,153,336,149,313,147,292,149,279,153,274,159,275,169"/>
+<area shape="rect" id="Node000005" href="$classQuasarAppUtils_1_1Params.html#a18fb620617dba5006969bfba9fb2cc6c" title="positionalArguments This method returns the positional arguments of the last parseParams call in the ..." alt="" coords="450,168,628,213"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="402,188,437,190,431,191,403,193"/>
+</map>

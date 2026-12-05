@@ -46,6 +46,7 @@ var NAVTREE =
       [ "Class Members", "functions.html", [
         [ "All", "functions.html", null ],
         [ "Functions", "functions_func.html", null ],
+        [ "Variables", "functions_vars.html", null ],
         [ "Related Symbols", "functions_rela.html", null ]
       ] ]
     ] ],
@@ -63,7 +64,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"deprecated.html"
+"helpdata_8cpp.html#af455e3b2a937045c56f0e3ac782ebfe9"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -50,7 +50,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.597.045a49a</span>
+   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.602.93d1c8c</span>
    </div>
   </td>
  </tr>
@@ -137,12 +137,12 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classQuasarAppUtils_1_1Settings.html" title="The Settings class This is wrapper of the QSettings object.">Settings</a> class base interface for implementation settings backends. Available implementations: Setting (based on QSettings backend).  <a href="classQuasarAppUtils_1_1ISettings.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Locales" id="r_Locales"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classQuasarAppUtils_1_1Locales.html">Locales</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classQuasarAppUtils_1_1Locales.html" title="The Locales class for parese local files Example :.">Locales</a> class for parese local files <b>Example :</b>.  <a href="classQuasarAppUtils_1_1Locales.html#details">More...</a><br /></td></tr>
-<tr class="memitem:OptionData" id="r_OptionData"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classQuasarAppUtils_1_1OptionData.html">OptionData</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classQuasarAppUtils_1_1OptionData.html" title="The OptionData class contains information about one option.">OptionData</a> class contains information about one option.  <a href="classQuasarAppUtils_1_1OptionData.html#details">More...</a><br /></td></tr>
 <tr class="memitem:Params" id="r_Params"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classQuasarAppUtils_1_1Params.html">Params</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classQuasarAppUtils_1_1Params.html" title="The Params class Contains functions for working with input arguments and logs. This Class support nex...">Params</a> class Contains functions for working with input arguments and logs. This Class support next commandline arguments.  <a href="classQuasarAppUtils_1_1Params.html#details">More...</a><br /></td></tr>
 <tr class="memitem:PlatformUtils" id="r_PlatformUtils"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classQuasarAppUtils_1_1PlatformUtils.html">PlatformUtils</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The iPlatformUtils class bas interface for get access platform dependent functions and constants.  <a href="classQuasarAppUtils_1_1PlatformUtils.html#details">More...</a><br /></td></tr>
+<tr class="memitem:PositionalArgument" id="r_PositionalArgument"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structQuasarAppUtils_1_1PositionalArgument.html">PositionalArgument</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="structQuasarAppUtils_1_1PositionalArgument.html" title="The PositionalArgument struct describes a positional argument of the application for the Params::pars...">PositionalArgument</a> struct describes a positional argument of the application for the <a class="el" href="classQuasarAppUtils_1_1Params.html#a57983ce0b0cdc9fc204582f61165f654" title="parseParams Parse input data of started application.">Params::parseParams</a> methods and for the help message generation. It is the QuasarAppLib equivalent of the standard Qt QCommandLineParser::addPositionalArgument(name, description, syntax) method (the Qt QCommandLineParser::PositionalArgument type is not a public type in Qt 6, so the positional arguments are described with this struct).  <a href="structQuasarAppUtils_1_1PositionalArgument.html#details">More...</a><br /></td></tr>
 <tr class="memitem:QALogger" id="r_QALogger"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classQuasarAppUtils_1_1QALogger.html">QALogger</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classQuasarAppUtils_1_1QALogger.html" title="The QALogger class is logger handler for app. This class allow to log all message from app to file.">QALogger</a> class is logger handler for app. This class allow to log all message from app to file.  <a href="classQuasarAppUtils_1_1QALogger.html#details">More...</a><br /></td></tr>
 <tr class="memitem:QASecretService" id="r_QASecretService"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classQuasarAppUtils_1_1QASecretService.html">QASecretService</a></td></tr>
@@ -158,8 +158,6 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:a4957824273fa839f8afdc25dcebef67e" id="r_a4957824273fa839f8afdc25dcebef67e"><td class="memItemLeft">typedef QMultiHash&lt; QString, <a class="el" href="classQuasarAppUtils_1_1OptionData.html">OptionData</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4957824273fa839f8afdc25dcebef67e">OptionsDataList</a></td></tr>
-<tr class="memdesc:a4957824273fa839f8afdc25dcebef67e"><td class="mdescLeft">&#160;</td><td class="mdescRight">OptionsList is Hash map of the <a class="el" href="classQuasarAppUtils_1_1OptionData.html" title="The OptionData class contains information about one option.">OptionData</a> items. Where the key it is group name and value it is option data.  <br /></td></tr>
 <tr class="memitem:ac3521ff74f13373d7f31224d5260787b" id="r_ac3521ff74f13373d7f31224d5260787b"><td class="memItemLeft">typedef <a class="el" href="classQuasarAppUtils_1_1HumanReadableObject.html">HumanReadableObject</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac3521ff74f13373d7f31224d5260787b">iHRO</a></td></tr>
 <tr class="memdesc:ac3521ff74f13373d7f31224d5260787b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#ac3521ff74f13373d7f31224d5260787b" title="iHRO This is short abriviature of the HumanReadableObject class.">iHRO</a> This is short abriviature of the <a class="el" href="classQuasarAppUtils_1_1HumanReadableObject.html" title="The HumanReadableObject interface This is simple class that add one virtula method toString....">HumanReadableObject</a> class.  <br /></td></tr>
 <tr class="memitem:a975aea8204dced32eb09e657df9c370d" id="r_a975aea8204dced32eb09e657df9c370d"><td class="memItemLeft">typedef <a class="el" href="classQuasarAppUtils_1_1ValidableObject.html">ValidableObject</a>&#160;</td><td class="memItemRight"><a class="el" href="#a975aea8204dced32eb09e657df9c370d">iVO</a></td></tr>
@@ -235,24 +233,6 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a4957824273fa839f8afdc25dcebef67e" name="a4957824273fa839f8afdc25dcebef67e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4957824273fa839f8afdc25dcebef67e">&#9670;&#160;</a></span>OptionsDataList</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef QMultiHash&lt;QString, <a class="el" href="classQuasarAppUtils_1_1OptionData.html">OptionData</a>&gt; <a class="el" href="#a4957824273fa839f8afdc25dcebef67e">QuasarAppUtils::OptionsDataList</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>OptionsList is Hash map of the <a class="el" href="classQuasarAppUtils_1_1OptionData.html" title="The OptionData class contains information about one option.">OptionData</a> items. Where the key it is group name and value it is option data. </p>
-
-<p class="definition">Definition at line <a class="el" href="optiondata_8h_source.html#l00150">150</a> of file <a class="el" href="optiondata_8h_source.html">optiondata.h</a>.</p>
-
-</div>
-</div>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="a082afc52a4def6f174fbd64f8358cbc8" name="a082afc52a4def6f174fbd64f8358cbc8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a082afc52a4def6f174fbd64f8358cbc8">&#9670;&#160;</a></span>SettingsSaveMode</h2>
@@ -310,7 +290,7 @@ Variables</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="params_8h_source.html#l00023">23</a> of file <a class="el" href="params_8h_source.html">params.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="params_8h_source.html#l00043">43</a> of file <a class="el" href="params_8h_source.html">params.h</a>.</p>
 
 </div>
 </div>

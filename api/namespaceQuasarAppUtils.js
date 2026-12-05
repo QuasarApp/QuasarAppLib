@@ -14,9 +14,9 @@ var namespaceQuasarAppUtils =
     [ "HumanReadableObject", "classQuasarAppUtils_1_1HumanReadableObject.html", "classQuasarAppUtils_1_1HumanReadableObject" ],
     [ "ISettings", "classQuasarAppUtils_1_1ISettings.html", "classQuasarAppUtils_1_1ISettings" ],
     [ "Locales", "classQuasarAppUtils_1_1Locales.html", "classQuasarAppUtils_1_1Locales" ],
-    [ "OptionData", "classQuasarAppUtils_1_1OptionData.html", "classQuasarAppUtils_1_1OptionData" ],
     [ "Params", "classQuasarAppUtils_1_1Params.html", "classQuasarAppUtils_1_1Params" ],
     [ "PlatformUtils", "classQuasarAppUtils_1_1PlatformUtils.html", "classQuasarAppUtils_1_1PlatformUtils" ],
+    [ "PositionalArgument", "structQuasarAppUtils_1_1PositionalArgument.html", "structQuasarAppUtils_1_1PositionalArgument" ],
     [ "QALogger", "classQuasarAppUtils_1_1QALogger.html", "classQuasarAppUtils_1_1QALogger" ],
     [ "QASecretService", "classQuasarAppUtils_1_1QASecretService.html", "classQuasarAppUtils_1_1QASecretService" ],
     [ "Service", "classQuasarAppUtils_1_1Service.html", "classQuasarAppUtils_1_1Service" ],
@@ -25,7 +25,6 @@ var namespaceQuasarAppUtils =
     [ "ValidableObject", "classQuasarAppUtils_1_1ValidableObject.html", "classQuasarAppUtils_1_1ValidableObject" ],
     [ "iHRO", "namespaceQuasarAppUtils.html#ac3521ff74f13373d7f31224d5260787b", null ],
     [ "iVO", "namespaceQuasarAppUtils.html#a975aea8204dced32eb09e657df9c370d", null ],
-    [ "OptionsDataList", "namespaceQuasarAppUtils.html#a4957824273fa839f8afdc25dcebef67e", null ],
     [ "SettingsSaveMode", "namespaceQuasarAppUtils.html#a082afc52a4def6f174fbd64f8358cbc8", [
       [ "Auto", "namespaceQuasarAppUtils.html#a082afc52a4def6f174fbd64f8358cbc8a06b9281e396db002010bde1de57262eb", null ],
       [ "Manual", "namespaceQuasarAppUtils.html#a082afc52a4def6f174fbd64f8358cbc8ae1ba155a9f2e8c3be94020eef32a0301", null ]

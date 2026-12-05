@@ -1,24 +1,47 @@
 <map id="QuasarAppUtils::Params::isEndable" name="QuasarAppUtils::Params::isEndable">
-<area shape="rect" id="Node000001" title="isEndable This method check if enable a key argument." alt="" coords="694,125,873,170"/>
-<area shape="rect" id="Node000002" href="$classQuasarAppUtils_1_1QALogger.html#ace1b2ac35ad7d36933b081c1805fc2db" title="init This method initialize logging of all qt message into file." alt="" coords="436,5,629,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="736,116,694,91,645,65,617,53,617,48,647,60,696,86,741,117"/>
-<area shape="rect" id="Node000003" href="$classParamsTest.html#a5ce0fc2ce59b27bb893c114fb8449600" title=" " alt="" coords="418,74,646,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="677,121,646,116,599,105,599,99,647,110,682,121"/>
-<area shape="rect" id="Node000006" href="$classParamsTest.html#a2b0392f0731de0fc2e3ec836f257793d" title=" " alt="" coords="426,125,638,170"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="676,148,638,150,638,145,681,147"/>
-<area shape="rect" id="Node000007" href="$classParamsTest.html#a8ebfa5331d6318394aa7c18279267371" title=" " alt="" coords="426,195,638,239"/>
-<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="688,174,616,197,615,191,683,175"/>
-<area shape="rect" id="Node000008" href="$classParamsTest.html#aaed67da26102d8edd7934ee8ea69d396" title=" " alt="" coords="436,263,629,291"/>
-<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="751,179,703,220,647,254,617,265,616,260,645,249,700,216,746,181"/>
-<area shape="rect" id="Node000004" href="$classParamsTest.html#a71a68e734f87bab0d01be3d9890143cc" title=" " alt="" coords="242,168,370,196"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="434,107,419,115,368,142,327,170,324,166,365,138,417,111,439,105"/>
-<area shape="rect" id="Node000005" href="$classParamsTest.html#ae9a679a6788a3a44285be6a07b7e8690" title=" " alt="" coords="5,168,194,196"/>
-<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="400,105,323,120,242,137,138,170,136,166,241,132,322,114,405,103"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="224,183,195,185,193,180,229,182"/>
-<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="409,167,371,175,370,170,414,166"/>
-<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="408,148,328,153,242,160,170,170,169,165,241,154,327,148,413,147"/>
-<area shape="poly" id="edge10_Node000007_Node000004" title=" " alt="" coords="409,199,370,195,370,189,414,198"/>
-<area shape="poly" id="edge11_Node000007_Node000005" title=" " alt="" coords="408,217,327,217,241,210,170,199,170,194,242,205,328,212,413,217"/>
-<area shape="poly" id="edge13_Node000008_Node000004" title=" " alt="" coords="434,258,417,254,365,227,325,199,326,194,368,222,419,249,439,259"/>
-<area shape="poly" id="edge14_Node000008_Node000005" title=" " alt="" coords="430,261,241,224,149,199,150,194,242,218,434,259"/>
+<area shape="rect" id="Node000001" title="isEndable This method check if enable a key argument." alt="" coords="736,333,915,378"/>
+<area shape="rect" id="Node000002" href="$classQuasarAppUtils_1_1QALogger.html#ace1b2ac35ad7d36933b081c1805fc2db" title="init This method initialize logging of all qt message into file." alt="" coords="478,5,671,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="815,317,800,262,775,194,738,124,714,92,687,64,671,53,671,48,690,60,718,89,742,121,780,192,805,261,820,319"/>
+<area shape="rect" id="Node000003" href="$classOptionsParserTest.html#afadb88c7f9d3b98214cee24af0a37f6a" title=" " alt="" coords="489,299,659,343"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="718,342,660,335,660,330,724,341"/>
+<area shape="rect" id="Node000006" href="$classParamsTest.html#a5ce0fc2ce59b27bb893c114fb8449600" title=" " alt="" coords="460,488,688,516"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="797,388,750,437,721,459,690,478,659,490,657,485,687,473,718,455,746,433,793,391"/>
+<area shape="rect" id="Node000009" href="$classParamsTest.html#a2217f0139a14d166ef86535ec9baadd4" title=" " alt="" coords="474,540,674,568"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="808,390,761,463,728,500,690,530,664,543,662,537,687,525,724,496,756,460,803,393"/>
+<area shape="rect" id="Node000010" href="$classParamsTest.html#a2b0392f0731de0fc2e3ec836f257793d" title=" " alt="" coords="468,592,680,637"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="813,391,795,437,769,488,734,538,690,582,670,594,669,589,687,578,730,535,764,485,791,435,809,394"/>
+<area shape="rect" id="Node000011" href="$classParamsTest.html#a8ebfa5331d6318394aa7c18279267371" title=" " alt="" coords="468,368,680,413"/>
+<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="718,371,681,378,680,373,723,369"/>
+<area shape="rect" id="Node000012" href="$classOptionsParserTest.html#a8507ff998c91734e74222385ce75f1dd" title=" " alt="" coords="471,74,677,136"/>
+<area shape="poly" id="edge19_Node000001_Node000012" title=" " alt="" coords="806,318,787,281,760,235,727,189,687,150,671,139,671,134,690,146,731,186,765,232,792,278,812,320"/>
+<area shape="rect" id="Node000013" href="$classParamsTest.html#aaed67da26102d8edd7934ee8ea69d396" title=" " alt="" coords="478,436,671,464"/>
+<area shape="poly" id="edge22_Node000001_Node000013" title=" " alt="" coords="775,385,733,409,689,428,653,438,651,433,687,422,731,404,770,387"/>
+<area shape="rect" id="Node000014" href="$classOptionsParserTest.html#a25053b5efe3b1792a4fa844869749078" title=" " alt="" coords="467,160,681,205"/>
+<area shape="poly" id="edge25_Node000001_Node000014" title=" " alt="" coords="796,321,749,269,719,242,687,219,665,208,665,202,690,215,723,238,753,266,801,321"/>
+<area shape="rect" id="Node000015" href="$classOptionsParserTest.html#a5d9fe2ede39228682f2ade62f403db27" title=" " alt="" coords="492,229,657,274"/>
+<area shape="poly" id="edge28_Node000001_Node000015" title=" " alt="" coords="768,326,687,289,656,277,656,272,689,284,773,325"/>
+<area shape="rect" id="Node000004" href="$classOptionsParserTest.html#ad3ccf9c8c913b5d4c6b5253bb72127d1" title=" " alt="" coords="242,195,412,223"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="473,293,459,289,397,257,349,226,349,221,400,252,461,284,478,292"/>
+<area shape="rect" id="Node000005" href="$classOptionsParserTest.html#ad50504c336095196188aec65a9e67467" title=" " alt="" coords="25,187,174,231"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="471,304,361,282,241,254,173,234,171,229,242,249,362,277,476,302"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="224,211,175,211,173,207,228,207"/>
+<area shape="rect" id="Node000007" href="$classParamsTest.html#a71a68e734f87bab0d01be3d9890143cc" title=" " alt="" coords="263,454,391,482"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="454,486,392,479,391,474,459,485"/>
+<area shape="rect" id="Node000008" href="$classParamsTest.html#ae9a679a6788a3a44285be6a07b7e8690" title=" " alt="" coords="5,479,194,507"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="443,502,195,498,194,492,446,498"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="245,478,195,485,193,480,250,475"/>
+<area shape="poly" id="edge11_Node000009_Node000007" title=" " alt="" coords="485,536,459,530,402,507,355,485,356,479,405,503,461,525,490,536"/>
+<area shape="poly" id="edge12_Node000009_Node000008" title=" " alt="" coords="457,542,194,508,194,502,461,537"/>
+<area shape="poly" id="edge14_Node000010_Node000007" title=" " alt="" coords="469,585,459,582,422,558,389,531,340,484,342,479,392,527,425,554,461,577,474,586"/>
+<area shape="poly" id="edge15_Node000010_Node000008" title=" " alt="" coords="451,591,241,541,142,510,143,505,242,536,455,588"/>
+<area shape="poly" id="edge17_Node000011_Node000007" title=" " alt="" coords="481,419,461,428,373,456,371,451,459,422,486,417"/>
+<area shape="poly" id="edge18_Node000011_Node000008" title=" " alt="" coords="450,390,349,400,295,408,242,421,208,433,175,449,123,481,120,477,173,445,206,429,241,416,294,403,349,394,455,388"/>
+<area shape="poly" id="edge20_Node000012_Node000004" title=" " alt="" coords="471,144,461,150,359,197,356,193,459,145,476,141"/>
+<area shape="poly" id="edge21_Node000012_Node000005" title=" " alt="" coords="453,123,352,141,242,165,165,188,162,184,241,160,351,136,458,119"/>
+<area shape="poly" id="edge23_Node000013_Node000007" title=" " alt="" coords="459,459,392,466,391,461,464,457"/>
+<area shape="poly" id="edge24_Node000013_Node000008" title=" " alt="" coords="459,438,355,436,298,438,242,445,183,461,133,481,130,476,181,456,241,440,297,433,355,430,464,436"/>
+<area shape="poly" id="edge26_Node000014_Node000004" title=" " alt="" coords="449,197,414,202,412,197,454,194"/>
+<area shape="poly" id="edge27_Node000014_Node000005" title=" " alt="" coords="449,179,349,181,242,186,176,196,173,191,241,181,349,175,453,176"/>
+<area shape="poly" id="edge29_Node000015_Node000004" title=" " alt="" coords="474,236,412,226,411,221,479,234"/>
+<area shape="poly" id="edge30_Node000015_Node000005" title=" " alt="" coords="474,251,363,247,241,237,175,226,173,221,242,232,364,242,478,249"/>
 </map>

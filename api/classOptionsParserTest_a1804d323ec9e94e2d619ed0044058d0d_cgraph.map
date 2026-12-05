@@ -1,0 +1,12 @@
+<map id="OptionsParserTest::testAvailableArgumentsOptions" name="OptionsParserTest::testAvailableArgumentsOptions">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,75,233,119"/>
+<area shape="rect" id="Node000002" href="$classQuasarAppUtils_1_1Params.html#a95165bb67580cb7cab98732cb92178e6" title="availableArguments This method return list of the available arguments of QuasarAppLibrary" alt="" coords="281,5,459,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,72,274,53,269,56,204,76"/>
+<area shape="rect" id="Node000003" href="$classQuasarAppUtils_1_1Params.html#aa8dd57b07fcc628278d337cf89c0b480" title="getArg return string value of a key if key is exits else return a def value. If a def value not defin..." alt="" coords="281,75,459,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,94,267,96,262,98,234,100"/>
+<area shape="rect" id="Node000004" href="$classQuasarAppUtils_1_1Params.html#a57983ce0b0cdc9fc204582f61165f654" title="parseParams Parse input data of started application." alt="" coords="281,168,459,213"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="181,117,296,161,291,163,181,122"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="327,166,325,158,333,149,348,143,370,141,394,144,410,153,405,153,393,149,370,147,349,149,336,153,330,159,331,169"/>
+<area shape="rect" id="Node000005" href="$classQuasarAppUtils_1_1Params.html#a18fb620617dba5006969bfba9fb2cc6c" title="positionalArguments This method returns the positional arguments of the last parseParams call in the ..." alt="" coords="507,168,685,213"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="460,188,494,190,488,190,460,193"/>
+</map>

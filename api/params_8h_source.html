@@ -50,7 +50,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.597.045a49a</span>
+   <div id="projectname">QuasarAppLib<span id="projectnumber">&#160;1.0.602.93d1c8c</span>
    </div>
   </td>
  </tr>
@@ -130,124 +130,136 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('params_8h_sour
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;QMap&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;QVariant&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="quasarapp__global_8h.html">Core/quasarapp_global.h</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="helpdata_8h.html">HelpData/helpdata.h</a>&quot;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="optiondata_8h.html">OptionData/optiondata.h</a>&quot;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceQuasarAppUtils.html">QuasarAppUtils</a> {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
-<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092">   23</a></span><span class="keyword">enum</span> <a class="code hl_enumeration" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092">VerboseLvl</a> {</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a1bd50152858c756c617b9e1c55a9d870">   25</a></span>    <a class="code hl_enumvalue" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a1bd50152858c756c617b9e1c55a9d870">Error</a>   = 0x0,</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a226ae5caa8067f55130c6321c34bca19">   27</a></span>    <a class="code hl_enumvalue" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a226ae5caa8067f55130c6321c34bca19">Warning</a> = 0x1,</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a64a3ddcf986a4f81ff14f8f22063741c">   29</a></span>    <a class="code hl_enumvalue" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a64a3ddcf986a4f81ff14f8f22063741c">Info</a>    = 0x2,</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092ac9f0ee2347d397fbb89d8c3e512af436">   31</a></span>    <a class="code hl_enumvalue" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092ac9f0ee2347d397fbb89d8c3e512af436">Debug</a>   = 0x3,</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>};</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;QCommandLineOption&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;QList&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;QString&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="quasarapp__global_8h.html">Core/quasarapp_global.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceQuasarAppUtils.html">QuasarAppUtils</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="};">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structQuasarAppUtils_1_1PositionalArgument.html">   30</a></span><span class="keyword">struct </span><a class="code hl_define" href="quasarapp__global_8h.html#a06f98c637ee497b9316a86d9f7386dbd">QUASARAPPSHARED_EXPORT</a> <a class="code hl_struct" href="structQuasarAppUtils_1_1PositionalArgument.html">PositionalArgument</a> {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structQuasarAppUtils_1_1PositionalArgument.html#a90007004a709cd649d674b8db843f5d5">   32</a></span>    QString <a class="code hl_variable" href="structQuasarAppUtils_1_1PositionalArgument.html#a90007004a709cd649d674b8db843f5d5">name</a>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structQuasarAppUtils_1_1PositionalArgument.html#a51be4bddbc44f79d8b40daaf8064116d">   34</a></span>    QString <a class="code hl_variable" href="structQuasarAppUtils_1_1PositionalArgument.html#a51be4bddbc44f79d8b40daaf8064116d">description</a>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structQuasarAppUtils_1_1PositionalArgument.html#a4595beea2e8aa8903d682f219c1c1fe3">   36</a></span>    QString <a class="code hl_variable" href="structQuasarAppUtils_1_1PositionalArgument.html#a4595beea2e8aa8903d682f219c1c1fe3">valueName</a>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
 </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#ifdef QA_DISABLE_LOG</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#define DEFAULT_VERBOSE_LVL &quot;0&quot;</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#ifdef QT_DEBUG</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#define DEFAULT_VERBOSE_LVL &quot;3&quot;</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="params_8h.html#a70d69fb39cc0f1e18ec919b64c6bacba">   40</a></span><span class="preprocessor">#define DEFAULT_VERBOSE_LVL &quot;2&quot;</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
-<div class="foldopen" id="foldopen00069" data-start="{" data-end="};">
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classQuasarAppUtils_1_1Params.html">   69</a></span><span class="keyword">class </span><a class="code hl_define" href="quasarapp__global_8h.html#a06f98c637ee497b9316a86d9f7386dbd">QUASARAPPSHARED_EXPORT</a> <a class="code hl_function" href="classQuasarAppUtils_1_1Params.html#a3bf464dedc73c99c584c6a06c6604a19">Params</a></div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>{</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classQuasarAppUtils_1_1Params.html#a3bf464dedc73c99c584c6a06c6604a19">   72</a></span>    <a class="code hl_function" href="classQuasarAppUtils_1_1Params.html#a3bf464dedc73c99c584c6a06c6604a19">Params</a>() = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classQuasarAppUtils_1_1Params.html#af5dc940ab08adf3bd760255cb88d8f8f">parseParams</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> argc, <span class="keyword">const</span> <span class="keywordtype">char</span> *argv[], <span class="keyword">const</span> <a class="code hl_typedef" href="namespaceQuasarAppUtils.html#a4957824273fa839f8afdc25dcebef67e">OptionsDataList</a>&amp; options = {});</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> parseParams(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> *argv[], <span class="keyword">const</span> <a class="code hl_typedef" href="namespaceQuasarAppUtils.html#a4957824273fa839f8afdc25dcebef67e">OptionsDataList</a>&amp; options = {});</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> parseParams(<span class="keyword">const</span> QStringList&amp; paramsArray, <span class="keyword">const</span> OptionsDataList&amp; options = {});</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keyword">static</span> QString getArg(<span class="keyword">const</span> QString&amp; key, <span class="keyword">const</span> QString &amp;def = {});</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> setArg(<span class="keyword">const</span> QString&amp; key, <span class="keyword">const</span> QString&amp; val);</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> setEnable(<span class="keyword">const</span> QString&amp; key, <span class="keywordtype">bool</span> enable);</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span></div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> isEndable(<span class="keyword">const</span> QString&amp; key);</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    [[deprecated(<span class="stringliteral">&quot;Use QALogger and qt debug functions(qDebug, qInfo, qError...)&quot;</span>)]]</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> log(<span class="keyword">const</span> QString&amp; log, VerboseLvl vLvl = VerboseLvl::Debug);</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span></div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keyword">static</span> <a class="code hl_enumeration" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092">VerboseLvl</a> getVerboseLvl();</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span></div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> isDebug();</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    [[deprecated(<span class="stringliteral">&quot;Use Qt MACROSSSES&quot;</span>)]]</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> isDebugBuild();</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keyword">static</span> <span class="keywordtype">int</span> size();</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> showHelp();</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> showHelpForInputOptions();</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keyword">static</span> Help::Section getHelpOfInputOptions();</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span></div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keyword">static</span> <span class="keyword">const</span> Help::Section&amp; getHelp();</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span></div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keyword">static</span> <span class="keyword">const</span> QMap&lt;QString, QString&gt; &amp;getUserParamsMap();</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> clearParsedData();</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span></div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keyword">static</span> QString getCurrentExecutable();</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span></div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keyword">static</span> QString getCurrentExecutableDir();</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="namespaceQuasarAppUtils.html#a4957824273fa839f8afdc25dcebef67e">OptionsDataList</a> availableArguments();</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span> </div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span></div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> parseWithQCommandLineParser(<span class="keyword">const</span> QStringList&amp; paramsArray,</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>                                            <span class="keyword">const</span> OptionsDataList &amp;availableOptions);</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span></div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> printWorkingOptions();</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span></div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> checkOption(<span class="keyword">const</span> OptionData &amp;option);</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span></div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> parseAvailableOptions(<span class="keyword">const</span> OptionsDataList&amp; availableOptionsListIn,</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>                                      OptionsDataList* availableOptionsListOut,</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>                                      Help::Section* helpOut);</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span> </div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span></div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    <span class="keyword">static</span> QMap&lt;QString, QString&gt; params;</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span></div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <span class="keyword">static</span> <a class="code hl_typedef" href="namespaceQuasarAppUtils.html#a4957824273fa839f8afdc25dcebef67e">OptionsDataList</a> inputOptions;</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span></div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="keyword">static</span> Help::Section userHelp;</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span></div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keyword">static</span> QString appPath;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="};">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092">   43</a></span><span class="keyword">enum</span> <a class="code hl_enumeration" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092">VerboseLvl</a> {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a1bd50152858c756c617b9e1c55a9d870">   45</a></span>    <a class="code hl_enumvalue" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a1bd50152858c756c617b9e1c55a9d870">Error</a>   = 0x0,</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a226ae5caa8067f55130c6321c34bca19">   47</a></span>    <a class="code hl_enumvalue" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a226ae5caa8067f55130c6321c34bca19">Warning</a> = 0x1,</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a64a3ddcf986a4f81ff14f8f22063741c">   49</a></span>    <a class="code hl_enumvalue" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a64a3ddcf986a4f81ff14f8f22063741c">Info</a>    = 0x2,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092ac9f0ee2347d397fbb89d8c3e512af436">   51</a></span>    <a class="code hl_enumvalue" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092ac9f0ee2347d397fbb89d8c3e512af436">Debug</a>   = 0x3,</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="preprocessor">#ifdef QA_DISABLE_LOG</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">#define DEFAULT_VERBOSE_LVL &quot;0&quot;</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="preprocessor">#ifdef QT_DEBUG</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#define DEFAULT_VERBOSE_LVL &quot;3&quot;</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="params_8h.html#a70d69fb39cc0f1e18ec919b64c6bacba">   60</a></span><span class="preprocessor">#define DEFAULT_VERBOSE_LVL &quot;2&quot;</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="foldopen" id="foldopen00133" data-start="{" data-end="};">
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classQuasarAppUtils_1_1Params.html">  133</a></span><span class="keyword">class </span><a class="code hl_define" href="quasarapp__global_8h.html#a06f98c637ee497b9316a86d9f7386dbd">QUASARAPPSHARED_EXPORT</a> <a class="code hl_function" href="classQuasarAppUtils_1_1Params.html#a3bf464dedc73c99c584c6a06c6604a19">Params</a></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>{</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="classQuasarAppUtils_1_1Params.html#a3bf464dedc73c99c584c6a06c6604a19">  136</a></span>    <a class="code hl_function" href="classQuasarAppUtils_1_1Params.html#a3bf464dedc73c99c584c6a06c6604a19">Params</a>() = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classQuasarAppUtils_1_1Params.html#a57983ce0b0cdc9fc204582f61165f654">parseParams</a>(<span class="keyword">const</span> <span class="keywordtype">int</span> argc, <span class="keyword">const</span> <span class="keywordtype">char</span> *argv[], <span class="keyword">const</span> QList&lt;QCommandLineOption&gt;&amp; options = {},</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>                            <span class="keyword">const</span> QList&lt;PositionalArgument&gt;&amp; positionalArguments = {});</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> parseParams(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> *argv[], <span class="keyword">const</span> QList&lt;QCommandLineOption&gt;&amp; options = {},</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>                            <span class="keyword">const</span> QList&lt;PositionalArgument&gt;&amp; positionalArguments = {});</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> parseParams(<span class="keyword">const</span> QStringList&amp; paramsArray, <span class="keyword">const</span> QList&lt;QCommandLineOption&gt;&amp; options = {},</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>                            <span class="keyword">const</span> QList&lt;PositionalArgument&gt;&amp; positionalArguments = {});</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keyword">static</span> QStringList positionalArguments();</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">static</span> QString getArg(<span class="keyword">const</span> QString&amp; key, <span class="keyword">const</span> QString &amp;def = {});</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span></div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> setArg(<span class="keyword">const</span> QString&amp; key, <span class="keyword">const</span> QString&amp; val);</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> setEnable(<span class="keyword">const</span> QString&amp; key, <span class="keywordtype">bool</span> enable);</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span></div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> isEndable(<span class="keyword">const</span> QString&amp; key);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span></div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    [[deprecated(<span class="stringliteral">&quot;Use QALogger and qt debug functions(qDebug, qInfo, qError...)&quot;</span>)]]</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> log(<span class="keyword">const</span> QString&amp; log, VerboseLvl vLvl = VerboseLvl::Debug);</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span></div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keyword">static</span> <a class="code hl_enumeration" href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092">VerboseLvl</a> getVerboseLvl();</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> isDebug();</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span></div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    [[deprecated(<span class="stringliteral">&quot;Use Qt MACROSSSES&quot;</span>)]]</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> isDebugBuild();</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span></div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="keyword">static</span> <span class="keywordtype">int</span> size();</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span></div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> showHelp();</div>
 <div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span></div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keyword">static</span> QString appName;</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>};</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> showHelpForInputOptions();</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span></div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="keyword">static</span> QString getHelpOfInputOptions();</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span></div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    <span class="keyword">static</span> QString getHelp();</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span></div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="keyword">static</span> <span class="keyword">const</span> QMap&lt;QString, QString&gt; &amp;getUserParamsMap();</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span></div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> clearParsedData();</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span></div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keyword">static</span> QString getCurrentExecutable();</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span></div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    <span class="keyword">static</span> QString getCurrentExecutableDir();</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span></div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    <span class="keyword">static</span> QList&lt;QCommandLineOption&gt; availableArguments();</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span> </div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span></div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> parseWithQCommandLineParser(<span class="keyword">const</span> QStringList&amp; paramsArray,</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>                                            <span class="keyword">const</span> QList&lt;QCommandLineOption&gt; &amp;availableOptions,</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>                                            <span class="keyword">const</span> QList&lt;PositionalArgument&gt; &amp;positionalArguments);</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span></div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> printWorkingOptions();</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span></div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    <span class="keyword">static</span> QMap&lt;QString, QString&gt; params;</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span></div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>    <span class="keyword">static</span> QList&lt;QCommandLineOption&gt; inputOptions;</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span></div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    <span class="keyword">static</span> QStringList parsedPositionalArguments;</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span></div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>    <span class="keyword">static</span> QString userHelpText;</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span></div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    <span class="keyword">static</span> QString appPath;</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span></div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    <span class="keyword">static</span> QString appName;</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span> </div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>};</div>
 </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>}</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span> </div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span><span class="preprocessor">#endif </span><span class="comment">// PARAMS_H</span></div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>}</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span> </div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span><span class="preprocessor">#endif </span><span class="comment">// PARAMS_H</span></div>
 <div class="ttc" id="aclassQuasarAppUtils_1_1Params_html_a3bf464dedc73c99c584c6a06c6604a19"><div class="ttname"><a href="classQuasarAppUtils_1_1Params.html#a3bf464dedc73c99c584c6a06c6604a19">QuasarAppUtils::Params::Params</a></div><div class="ttdeci">Params()=delete</div></div>
-<div class="ttc" id="aclassQuasarAppUtils_1_1Params_html_af5dc940ab08adf3bd760255cb88d8f8f"><div class="ttname"><a href="classQuasarAppUtils_1_1Params.html#af5dc940ab08adf3bd760255cb88d8f8f">QuasarAppUtils::Params::parseParams</a></div><div class="ttdeci">static bool parseParams(const int argc, const char *argv[], const OptionsDataList &amp;options={})</div><div class="ttdoc">parseParams Parse input data of started application.</div><div class="ttdef"><b>Definition</b> <a href="params_8cpp_source.html#l00280">params.cpp:280</a></div></div>
-<div class="ttc" id="ahelpdata_8h_html"><div class="ttname"><a href="helpdata_8h.html">helpdata.h</a></div></div>
+<div class="ttc" id="aclassQuasarAppUtils_1_1Params_html_a57983ce0b0cdc9fc204582f61165f654"><div class="ttname"><a href="classQuasarAppUtils_1_1Params.html#a57983ce0b0cdc9fc204582f61165f654">QuasarAppUtils::Params::parseParams</a></div><div class="ttdeci">static bool parseParams(const int argc, const char *argv[], const QList&lt; QCommandLineOption &gt; &amp;options={}, const QList&lt; PositionalArgument &gt; &amp;positionalArguments={})</div><div class="ttdoc">parseParams Parse input data of started application.</div><div class="ttdef"><b>Definition</b> <a href="params_8cpp_source.html#l00342">params.cpp:342</a></div></div>
 <div class="ttc" id="anamespaceQuasarAppUtils_html"><div class="ttname"><a href="namespaceQuasarAppUtils.html">QuasarAppUtils</a></div><div class="ttdoc">The QuasarAppUtils namespace contains the base functions for all applications of the QuasarApp group....</div><div class="ttdef"><b>Definition</b> <a href="configTest_8h_source.html#l00015">configTest.h:15</a></div></div>
-<div class="ttc" id="anamespaceQuasarAppUtils_html_a4957824273fa839f8afdc25dcebef67e"><div class="ttname"><a href="namespaceQuasarAppUtils.html#a4957824273fa839f8afdc25dcebef67e">QuasarAppUtils::OptionsDataList</a></div><div class="ttdeci">QMultiHash&lt; QString, OptionData &gt; OptionsDataList</div><div class="ttdoc">OptionsList is Hash map of the OptionData items. Where the key it is group name and value it is optio...</div><div class="ttdef"><b>Definition</b> <a href="optiondata_8h_source.html#l00150">optiondata.h:150</a></div></div>
-<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092">QuasarAppUtils::VerboseLvl</a></div><div class="ttdeci">VerboseLvl</div><div class="ttdoc">The VerboseLvl enum uses for sets log level.</div><div class="ttdef"><b>Definition</b> <a href="#l00023">params.h:23</a></div></div>
-<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092a1bd50152858c756c617b9e1c55a9d870"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a1bd50152858c756c617b9e1c55a9d870">QuasarAppUtils::Error</a></div><div class="ttdeci">@ Error</div><div class="ttdoc">Error message. This logs will marked as a Error and printing if the verbose lvl &gt;= 0.</div><div class="ttdef"><b>Definition</b> <a href="#l00025">params.h:25</a></div></div>
-<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092a226ae5caa8067f55130c6321c34bca19"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a226ae5caa8067f55130c6321c34bca19">QuasarAppUtils::Warning</a></div><div class="ttdeci">@ Warning</div><div class="ttdoc">Warning message. This logs will marked as a Warning and printing if the verbose lvl &gt;= 1.</div><div class="ttdef"><b>Definition</b> <a href="#l00027">params.h:27</a></div></div>
-<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092a64a3ddcf986a4f81ff14f8f22063741c"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a64a3ddcf986a4f81ff14f8f22063741c">QuasarAppUtils::Info</a></div><div class="ttdeci">@ Info</div><div class="ttdoc">General information. This logs will marked as a Info and and printing if the verbose lvl &gt;= 2.</div><div class="ttdef"><b>Definition</b> <a href="#l00029">params.h:29</a></div></div>
-<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092ac9f0ee2347d397fbb89d8c3e512af436"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092ac9f0ee2347d397fbb89d8c3e512af436">QuasarAppUtils::Debug</a></div><div class="ttdeci">@ Debug</div><div class="ttdoc">Debug message. This logs will marked as a Debug and printing if the verbose lvl &gt;= 3.</div><div class="ttdef"><b>Definition</b> <a href="#l00031">params.h:31</a></div></div>
-<div class="ttc" id="aoptiondata_8h_html"><div class="ttname"><a href="optiondata_8h.html">optiondata.h</a></div></div>
+<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092">QuasarAppUtils::VerboseLvl</a></div><div class="ttdeci">VerboseLvl</div><div class="ttdoc">The VerboseLvl enum uses for sets log level.</div><div class="ttdef"><b>Definition</b> <a href="#l00043">params.h:43</a></div></div>
+<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092a1bd50152858c756c617b9e1c55a9d870"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a1bd50152858c756c617b9e1c55a9d870">QuasarAppUtils::Error</a></div><div class="ttdeci">@ Error</div><div class="ttdoc">Error message. This logs will marked as a Error and printing if the verbose lvl &gt;= 0.</div><div class="ttdef"><b>Definition</b> <a href="#l00045">params.h:45</a></div></div>
+<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092a226ae5caa8067f55130c6321c34bca19"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a226ae5caa8067f55130c6321c34bca19">QuasarAppUtils::Warning</a></div><div class="ttdeci">@ Warning</div><div class="ttdoc">Warning message. This logs will marked as a Warning and printing if the verbose lvl &gt;= 1.</div><div class="ttdef"><b>Definition</b> <a href="#l00047">params.h:47</a></div></div>
+<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092a64a3ddcf986a4f81ff14f8f22063741c"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092a64a3ddcf986a4f81ff14f8f22063741c">QuasarAppUtils::Info</a></div><div class="ttdeci">@ Info</div><div class="ttdoc">General information. This logs will marked as a Info and and printing if the verbose lvl &gt;= 2.</div><div class="ttdef"><b>Definition</b> <a href="#l00049">params.h:49</a></div></div>
+<div class="ttc" id="anamespaceQuasarAppUtils_html_aa0cd2ba38a2a65dbb4f555517b020092ac9f0ee2347d397fbb89d8c3e512af436"><div class="ttname"><a href="namespaceQuasarAppUtils.html#aa0cd2ba38a2a65dbb4f555517b020092ac9f0ee2347d397fbb89d8c3e512af436">QuasarAppUtils::Debug</a></div><div class="ttdeci">@ Debug</div><div class="ttdoc">Debug message. This logs will marked as a Debug and printing if the verbose lvl &gt;= 3.</div><div class="ttdef"><b>Definition</b> <a href="#l00051">params.h:51</a></div></div>
 <div class="ttc" id="aquasarapp__global_8h_html"><div class="ttname"><a href="quasarapp__global_8h.html">quasarapp_global.h</a></div></div>
 <div class="ttc" id="aquasarapp__global_8h_html_a06f98c637ee497b9316a86d9f7386dbd"><div class="ttname"><a href="quasarapp__global_8h.html#a06f98c637ee497b9316a86d9f7386dbd">QUASARAPPSHARED_EXPORT</a></div><div class="ttdeci">#define QUASARAPPSHARED_EXPORT</div><div class="ttdef"><b>Definition</b> <a href="quasarapp__global_8h_source.html#l00011">quasarapp_global.h:11</a></div></div>
+<div class="ttc" id="astructQuasarAppUtils_1_1PositionalArgument_html"><div class="ttname"><a href="structQuasarAppUtils_1_1PositionalArgument.html">QuasarAppUtils::PositionalArgument</a></div><div class="ttdoc">The PositionalArgument struct describes a positional argument of the application for the Params::pars...</div><div class="ttdef"><b>Definition</b> <a href="#l00030">params.h:30</a></div></div>
+<div class="ttc" id="astructQuasarAppUtils_1_1PositionalArgument_html_a4595beea2e8aa8903d682f219c1c1fe3"><div class="ttname"><a href="structQuasarAppUtils_1_1PositionalArgument.html#a4595beea2e8aa8903d682f219c1c1fe3">QuasarAppUtils::PositionalArgument::valueName</a></div><div class="ttdeci">QString valueName</div><div class="ttdoc">valueName This is the value name (the syntax) of the positional argument (the third argument of the Q...</div><div class="ttdef"><b>Definition</b> <a href="#l00036">params.h:36</a></div></div>
+<div class="ttc" id="astructQuasarAppUtils_1_1PositionalArgument_html_a51be4bddbc44f79d8b40daaf8064116d"><div class="ttname"><a href="structQuasarAppUtils_1_1PositionalArgument.html#a51be4bddbc44f79d8b40daaf8064116d">QuasarAppUtils::PositionalArgument::description</a></div><div class="ttdeci">QString description</div><div class="ttdoc">description This is the description of the positional argument (shown in the &quot;Arguments:&quot; section of ...</div><div class="ttdef"><b>Definition</b> <a href="#l00034">params.h:34</a></div></div>
+<div class="ttc" id="astructQuasarAppUtils_1_1PositionalArgument_html_a90007004a709cd649d674b8db843f5d5"><div class="ttname"><a href="structQuasarAppUtils_1_1PositionalArgument.html#a90007004a709cd649d674b8db843f5d5">QuasarAppUtils::PositionalArgument::name</a></div><div class="ttdeci">QString name</div><div class="ttdoc">name This is the name of the positional argument.</div><div class="ttdef"><b>Definition</b> <a href="#l00032">params.h:32</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
