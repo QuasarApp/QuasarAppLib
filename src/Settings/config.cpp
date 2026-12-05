@@ -11,7 +11,7 @@
 
 namespace QuasarAppUtils {
 
-Config::Config(int argc, const char* argv[], const OptionsDataList& options)
+Config::Config(int argc, const char* argv[], const QList<QCommandLineOption>& options)
 {
     // All the command-line parsing logic is already implemented in the
     // Params class, so the Config does not use the QCommandLineParser

@@ -10,9 +10,10 @@
 
 #include <QMap>
 #include <QVariant>
+#include <QCommandLineOption>
+#include <QList>
 #include "Core/quasarapp_global.h"
 #include "HelpData/helpdata.h"
-#include "OptionData/optiondata.h"
 
 namespace QuasarAppUtils {
 
@@ -52,6 +53,13 @@ enum VerboseLvl {
  *  and the "--" argument ends the options parsing (everything after it is
  *  treated as a positional argument).
  *
+ * @note The QuasarAppUtils::OptionData class and the OptionsDataList type
+ *  were removed from the library (issue #85). The available options are
+ *  described with the standard Qt QCommandLineOption class now, so the
+ *  parseParams methods take a QList<QCommandLineOption> argument and the
+ *  deprecated/removed option states of the removed OptionData class are no
+ *  longer supported.
+ *
  * ### Usage
  *
  * ```cpp
@@ -75,30 +83,45 @@ public:
      * @brief parseParams Parse input data of started application.
      * @param argc Count of arguments.
      * @param argv Array of arguments.
-     * @param options This is list of the available options for parse. See the OptionData class for more information.
-     *  If you skip this argument then QuasarAppLib will not check input options.
+     * @param options This is list of the available options for parse. The
+     *  options are described with the standard Qt QCommandLineOption class
+     *  (the option names must not start with a dash, the QuasarApp single
+     *  dash form "-verbose" is accepted as well). If you skip this argument
+     *  then QuasarAppLib will not check input options.
      * @return true if all arguments read successful else false.
+     * @note see the note of the Params class about the removal of the
+     *  QuasarAppUtils::OptionData class.
      */
-    static bool parseParams(const int argc, const char *argv[], const OptionsDataList& options = {});
+    static bool parseParams(const int argc, const char *argv[], const QList<QCommandLineOption>& options = {});
 
     /**
      * @brief parseParams Parse input data of started application.
      * @param argc Count of arguments.
      * @param argv Array of arguments.
-     * @param options This is list of the available options for parse. See the OptionData class for more information.
-     *  If you skip this argument then QuasarAppLib will not check input options.
+     * @param options This is list of the available options for parse. The
+     *  options are described with the standard Qt QCommandLineOption class
+     *  (the option names must not start with a dash, the QuasarApp single
+     *  dash form "-verbose" is accepted as well). If you skip this argument
+     *  then QuasarAppLib will not check input options.
      * @return true if all arguments read successful else false.
+     * @note see the note of the Params class about the removal of the
+     *  QuasarAppUtils::OptionData class.
      */
-    static bool parseParams(int argc, char *argv[], const OptionsDataList& options = {});
+    static bool parseParams(int argc, char *argv[], const QList<QCommandLineOption>& options = {});
 
     /**
      * @brief parseParams Parse input data of started application.
      * @param paramsArray Arguments.
-     * @param options This is list of the available options for parse. See the OptionData class for more information.
-     *  If you skip this argument then QuasarAppLib will not check input options.
+     * @param options This is list of the available options for parse. The
+     *  options are described with the standard Qt QCommandLineOption class
+     *  (the option names must not start with a dash, the QuasarApp single
+     *  dash form "-verbose" is accepted as well). If you skip this argument
+     *  then QuasarAppLib will not check input options.
      * @return true if all arguments read successful else false.
+     * @note see the note of the Params class about the removal of the
+     *  QuasarAppUtils::OptionData class.
      */
-    static bool parseParams(const QStringList& paramsArray, const OptionsDataList& options = {});
+    static bool parseParams(const QStringList& paramsArray, const QList<QCommandLineOption>& options = {});
 
     /**
      * @brief getArg return string value of a @a key if key is exits else return a @a def value.
@@ -223,28 +246,39 @@ public:
      * @brief availableArguments This method return list of the available arguments of QuasarAppLibrary
      * @return list of the available arguments
      */
-    static OptionsDataList availableArguments();
+    static QList<QCommandLineOption> availableArguments();
 
 private:
 
     /**
      * @brief parseWithQCommandLineParser This is a private method for parsing the input options.
-     * The available options are converted to the QCommandLineOption objects and the
-     * input parameters are parsed with the QCommandLineParser class using the
-     * standard Qt command line semantics: the tokens with the registered QuasarApp
-     * single dash option names ("-verbose") are mapped to the long option form
-     * ("--verbose"), the other tokens are passed to the parser as they are, the
-     * "--option value" and "--option=value" forms are supported, the "--" argument
-     * ends the options parsing and the unknown options or the missing option
-     * values fail the parsing with the QCommandLineParser error message. The
-     * parsed options and the positional arguments (stored with the empty value)
-     * are stored in the static params map.
+     * The available QCommandLineOption objects are registered in the
+     * QCommandLineParser and the input parameters are parsed with the
+     * QCommandLineParser class using the standard Qt command line
+     * semantics: the tokens with the registered QuasarApp single dash option
+     * names ("-verbose") are mapped to the long option form ("--verbose"),
+     * the other tokens are passed to the parser as they are, the
+     * "--option value" and "--option=value" forms are supported, the "--"
+     * argument ends the options parsing and the unknown options or the
+     * missing option values fail the parsing with the QCommandLineParser
+     * error message. The parsed options and the positional arguments (stored
+     * with the empty value) are stored in the static params map.
      * @param paramsArray This is the input array of the raw parameters.
      * @param availableOptions This is the list of the available options for check.
      * @return true if all input options are parsed correctly else false.
      */
     static bool parseWithQCommandLineParser(const QStringList& paramsArray,
-                                            const OptionsDataList &availableOptions);
+                                            const QList<QCommandLineOption> &availableOptions);
+
+    /**
+     * @brief optionsToHelp This is a private method for converting the list
+     * of the available options into the help options map. The key of the
+     * help line is the option name(s) with the value name (placeholder) and
+     * the value of the help line is the description of the option.
+     * @param options This is the list of the options for conversion.
+     * @return the Help::Options map of the converted options.
+     */
+    static Help::Options optionsToHelp(const QList<QCommandLineOption> &options);
 
     /**
      * @brief Traverse @a params and output its content (all the working
@@ -253,31 +287,11 @@ private:
      */
     static void printWorkingOptions();
 
-    /**
-     * @brief checkOption This method checks the state of the parsed option.
-     * It prints the error message and returns false if the option was removed,
-     * and prints the warning message if the option is marked as deprecated.
-     * @param option checked option data
-     * @return true if the option can be used else false.
-     */
-    static bool checkOption(const OptionData &option);
-
-    /**
-     * @brief parseAvailableOptions This is private method for parsing available options.
-     * @param availableOptionsListIn input data of the available options.
-     * @param availableOptionsListOut hash of available options where key it options name and value it is options data
-     * @param helpOut This is help object that generated from the
-     */
-    static void parseAvailableOptions(const OptionsDataList& availableOptionsListIn,
-                                      OptionsDataList* availableOptionsListOut,
-                                      Help::Section* helpOut);
-
-
     /// @brief params This is the static map with all parsed key-value input arguments.
     static QMap<QString, QString> params;
 
     /// @brief inputOptions This is the static list of the available input options that was parsed in the parseParams method.
-    static OptionsDataList inputOptions;
+    static QList<QCommandLineOption> inputOptions;
 
     /// @brief userHelp This is the static help section generated from the available input options.
     static Help::Section userHelp;

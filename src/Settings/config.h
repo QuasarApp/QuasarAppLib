@@ -15,6 +15,8 @@
 #include <QMap>
 #include <QString>
 #include <QVariant>
+#include <QCommandLineOption>
+#include <QList>
 
 namespace QuasarAppUtils {
 
@@ -48,11 +50,9 @@ namespace QuasarAppUtils {
  *         QCoreApplication::setApplicationName("MyApp");
  *         QCoreApplication::setOrganizationName("MyOrg");
  *
- *         OptionsDataList options;
- *         options.insert("Base Options",
- *                        OptionData{{"-verbose"}, "(level 1 - 3)", "Shows debug log"});
- *         options.insert("Base Options",
- *                        OptionData{{"-output"}, "(path)", "The output file"});
+ *         QList<QCommandLineOption> options;
+ *         options.append(QCommandLineOption("verbose", "level", "Shows debug log"));
+ *         options.append(QCommandLineOption("output", "path", "The output file"));
  *
  *         QuasarAppUtils::Config config(argc, argv, options);
  *
@@ -65,6 +65,9 @@ namespace QuasarAppUtils {
  * @note The command-line value has the highest priority.
  * @note The value saved in the config file has the second priority.
  * @note The default value has the lowest priority.
+ * @note The QuasarAppUtils::OptionData class and the OptionsDataList type
+ *  were removed from the library (issue #85). The supported options are
+ *  described with the standard Qt QCommandLineOption class now.
  */
 class QUASARAPPSHARED_EXPORT Config: public Settings
 {
@@ -77,12 +80,13 @@ public:
      * @param argc The number of the command-line arguments.
      * @param argv The command-line arguments array. The first argument
      * is the executable name and will be skipped.
-     * @param options The list of the supported options. See the
-     * OptionData class for more information. If you skip this argument
-     * then only the QuasarAppLib base options (the -verbose and the
-     * -fileLog options) and the positional arguments will be parsed.
+     * @param options The list of the supported options, described with
+     * the standard Qt QCommandLineOption class (the option names must not
+     * start with a dash). If you skip this argument then only the
+     * QuasarAppLib base options (the -verbose and the -fileLog options)
+     * and the positional arguments will be parsed.
      */
-    Config(int argc, const char* argv[], const OptionsDataList& options = {});
+    Config(int argc, const char* argv[], const QList<QCommandLineOption>& options = {});
 
     /**
      * @brief commandLineArgs This method returns the snapshot of the

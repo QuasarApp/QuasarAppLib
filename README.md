@@ -23,15 +23,34 @@ QCoreApplication app(argc, argv);
 QCoreApplication::setApplicationName("MyApp");
 QCoreApplication::setOrganizationName("MyOrg");
 
-OptionsDataList options;
-options.insert("Base Options",
-               OptionData{{"-verbose"}, "(level 1 - 3)", "Shows debug log"});
+QList<QCommandLineOption> options;
+options.append(QCommandLineOption("verbose", "level", "Shows debug log"));
 
 QuasarAppUtils::Config config(argc, argv, options);
 
 // command line > config file > default value
 int level = config.getValue("verbose").toInt();
 ```
+
+### Migration note: OptionData was removed (issue #85)
+
+The `QuasarAppUtils::OptionData` class and the `OptionsDataList` type were
+removed from the library. The command-line options are now described with
+the standard Qt `QCommandLineOption` class:
+
+- `QuasarAppUtils::Params::parseParams(...)` and the `Config` constructor
+  take a `QList<QCommandLineOption>` argument instead of an
+  `OptionsDataList`.
+- The option names in `QCommandLineOption` must not start with a dash
+  (`QCommandLineOption("verbose", ...)`); the QuasarApp single dash form
+  (`-verbose`) on the command line and the standard Qt double dash form
+  (`--verbose`) are both accepted.
+- An option without a value name (`QCommandLineOption("flag")`) is a
+  boolean flag that takes no value; an option with a value name
+  (`QCommandLineOption("file", "path", "The file")`) requires a value.
+- The `deprecatedMsg` / `removed` states of the removed `OptionData` class
+  are no longer supported, and the option `example` string is no longer a
+  part of the generated help message.
 
 
 ## Build
@@ -58,7 +77,7 @@ The repository contains a unit test suite based on the Qt Test framework in
 the `QuasarAppTests/` directory (structure and naming follow the
 `HeartTests` suite of the `QuasarApp/Heart` repository): a single
 `QuasarAppTest` executable with per-module test classes in
-`QuasarAppTests/units/` (Params, Settings/ISettings, Locales, OptionData,
+`QuasarAppTests/units/` (Params, Settings/ISettings, Locales,
 GlobalUtils).
 
 The tests are registered with the QuasarApp CMake layer
