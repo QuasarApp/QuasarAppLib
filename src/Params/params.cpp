@@ -12,6 +12,7 @@
 #include <QCommandLineParser>
 #include <QCommandLineOption>
 #include <QSet>
+#include <iostream>
 #include <deque>
 #include <utility>
 
@@ -29,9 +30,9 @@ using namespace QuasarAppUtils;
 QMap<QString, QString> Params::params = QMap<QString, QString>();
 QString Params::appPath = "";
 QString Params::appName = "";
-Help::Section Params::userHelp = {};
 QList<QCommandLineOption> Params::inputOptions = {};
 QStringList Params::parsedPositionalArguments = {};
+QString Params::userHelpText = QString();
 
 
 bool Params::isEndable(const QString& key) {
@@ -86,30 +87,66 @@ bool Params::isDebugBuild() {
 #endif
 }
 
+namespace {
+
+/**
+ * @brief canGenerateHelpText This method checks if the Qt
+ *  QCommandLineParser::helpText method can be called safely: the helpText
+ *  method reads the executable name from the QCoreApplication::arguments
+ *  method for the usage line of the help text and it would crash inside
+ *  the Qt library if the application instance has an empty arguments list.
+ *  An application without a QCoreApplication instance is safe (the
+ *  helpText method uses the "<executable_name>" placeholder for the usage
+ *  line).
+ * @return true if the QCommandLineParser::helpText method can be called.
+ */
+bool canGenerateHelpText() {
+    return !QCoreApplication::instance() || !QCoreApplication::arguments().isEmpty();
+}
+
+} // namespace
+
 void Params::showHelp() {
 
     if (inputOptions.size() > 1) {
         showHelpForInputOptions();
     } else {
-        Help::print(userHelp);
+        std::cout << getHelp().toStdString() << std::endl;
     }
 }
 
 void Params::showHelpForInputOptions() {
-    Help::print(getHelpOfInputOptions());
+    std::cout << getHelpOfInputOptions().toStdString() << std::endl;
 }
 
-Help::Section Params::getHelpOfInputOptions() {
+QString Params::getHelpOfInputOptions() {
 
-    if (inputOptions.size() <= 1 ) {
+    if (inputOptions.isEmpty()) {
         return {};
     }
 
-    return Help::Section{{"Information about using options", optionsToHelp(inputOptions)}};
+    // The help message about the used options is generated with the Qt
+    // QCommandLineParser::helpText method: the used options are registered
+    // in a QCommandLineParser and the complete help information of the
+    // parser (the usage line and the "Options:" section) is returned.
+    // The QCommandLineParser keeps the added options as pointers, so the
+    // option copies are stored in a local deque that stays alive while the
+    // parser is in use.
+    std::deque<QCommandLineOption> optionStorage;
+    QCommandLineParser parser;
+    for (const QCommandLineOption &option : std::as_const(inputOptions)) {
+        optionStorage.push_back(option);
+        parser.addOption(optionStorage.back());
+    }
+
+    if (!canGenerateHelpText())
+        return {};
+
+    return parser.helpText();
 }
 
-const Help::Section &Params::getHelp() {
-    return userHelp;
+QString Params::getHelp() {
+    return userHelpText;
 }
 
 const QMap<QString, QString>& Params::getUserParamsMap() {
@@ -124,6 +161,7 @@ void Params::clearParsedData() {
     params.clear();
     inputOptions.clear();
     parsedPositionalArguments.clear();
+    userHelpText.clear();
     appPath = "";
     appName = "";
 }
@@ -164,43 +202,6 @@ QString strippedOptionName(const QString &name) {
 }
 
 } // namespace
-
-Help::Options Params::optionsToHelp(const QList<QCommandLineOption> &options) {
-    Help::Options help;
-    for (const QCommandLineOption &option : options) {
-        const QStringList names = option.names();
-        if (names.isEmpty())
-            continue;
-
-        QString left = QLatin1Char('-') + names.join(QStringLiteral(" / -"));
-        if (!option.valueName().isEmpty())
-            left += " <" + option.valueName() + '>';
-
-        help.insert(left, option.description());
-    }
-
-    return help;
-}
-
-Help::Options Params::positionalArgumentsToHelp(const QList<PositionalArgument> &args) {
-    // The Qt QCommandLineParser shows the registered positional arguments in
-    // the "Arguments:" section of the help text (the name and the
-    // description). The same key format as the options is used here: the
-    // name with the value name (syntax) placeholder.
-    Help::Options help;
-    for (const PositionalArgument &arg : args) {
-        if (arg.name.isEmpty())
-            continue;
-
-        QString key = arg.name;
-        if (!arg.valueName.isEmpty())
-            key += " <" + arg.valueName + '>';
-
-        help.insert(key, arg.description);
-    }
-
-    return help;
-}
 
 bool Params::parseWithQCommandLineParser(const QStringList &paramsArray,
                                          const QList<QCommandLineOption> &availableOptions,
@@ -251,6 +252,17 @@ bool Params::parseWithQCommandLineParser(const QStringList &paramsArray,
             optionByName.insert(name, &optionList.back());
         }
     }
+
+    // The help message of the current parsing context is generated with
+    // the Qt QCommandLineParser::helpText method: the complete help
+    // information (the usage line, the "Options:" section with the
+    // registered options and the "Arguments:" section with the registered
+    // positional arguments), as in the Qt way of the command line parsing.
+    // It is captured before the parse call, so the help message is
+    // available even if the parse fails, and it is context dependent: it
+    // is regenerated on every parseParams call for the current context.
+    if (canGenerateHelpText())
+        userHelpText = parser.helpText();
 
     // The QuasarApp options use the single dash prefix ("-verbose"), the
     // QCommandLineParser expects the double dash form ("--verbose") for the
@@ -353,23 +365,15 @@ bool Params::parseParams(const QStringList &paramsArray, const QList<QCommandLin
     params.clear();
     inputOptions.clear();
     parsedPositionalArguments.clear();
+    userHelpText.clear();
 
     // The available options are the union of the user options and the
-    // QuasarAppLib base options. The help message is generated from this
-    // merged list (the QCommandLineOption class has no group concept, so
-    // all the options are stored in one help section).
+    // QuasarAppLib base options. The help message is generated with the
+    // QCommandLineParser::helpText method from this merged list (the
+    // QCommandLineOption class has no group concept, so all the options
+    // are in the "Options:" section of the help text).
     QList<QCommandLineOption> availableOptions = options;
     availableOptions.append(availableArguments());
-
-    userHelp.clear();
-    userHelp.insert(QStringLiteral("Available options"), optionsToHelp(availableOptions));
-
-    // The registered positional arguments are shown in the "Arguments" help
-    // section (the Qt QCommandLineParser help "Arguments:" section
-    // equivalent), so the help message is context dependent: it is
-    // regenerated on every parseParams call for the current context.
-    if (!positionalArguments.isEmpty())
-        userHelp.insert(QStringLiteral("Arguments"), positionalArgumentsToHelp(positionalArguments));
 
 #ifdef Q_OS_WIN
     char buffer[MAX_PATH];

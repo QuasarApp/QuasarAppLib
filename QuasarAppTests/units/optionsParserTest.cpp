@@ -203,9 +203,11 @@ void OptionsParserTest::testAvailableArgumentsOptions() {
 }
 
 void OptionsParserTest::testHelpGeneration() {
-    // the help of the available options is generated from the
-    // QCommandLineOption list: the key is the dashed name with the value
-    // name placeholder, the value is the option description.
+    // the help message is generated with the Qt QCommandLineParser::
+    // helpText method: the complete help information of the current
+    // parsing context (the usage line, the "Options:" section with the
+    // registered options and the "Arguments:" section with the registered
+    // positional arguments).
     QCommandLineOption helpOption(QStringLiteral("helpOption"));
     helpOption.setDescription(QStringLiteral("Help option"));
     helpOption.setValueName(QStringLiteral("v"));
@@ -223,31 +225,36 @@ void OptionsParserTest::testHelpGeneration() {
     QVERIFY(Params::parseParams(QStringList{"-helpOption", "1", "-helpFlag"},
                                 options));
 
-    // the main help section of the parsed options (the user options and
-    // the base options of the library in one section).
-    const Help::Section help = Params::getHelp();
-    QVERIFY(help.contains("Available options"));
+    // the main help message of the parsed options (the user options and
+    // the base options of the library in the "Options:" section of the
+    // Qt help text): the option with a value is shown with the value name
+    // placeholder, the boolean flag has no placeholder and the names of a
+    // multi name option are joined with a comma. The help text lines can
+    // be wrapped by the Qt helpText method (the long option value names
+    // widen the description column), so the whitespace of the help text
+    // is normalized before the description checks.
+    const QString help = Params::getHelp().simplified();
+    QVERIFY(help.contains(QStringLiteral("Usage:")));
+    QVERIFY(help.contains(QStringLiteral("Options:")));
+    QVERIFY(help.contains(QStringLiteral("--helpOption <v>")));
+    QVERIFY(help.contains(QStringLiteral("Help option")));
+    QVERIFY(help.contains(QStringLiteral("--helpFlag")));
+    QVERIFY(help.contains(QStringLiteral("Help flag")));
+    QVERIFY(help.contains(QStringLiteral("--alias1, --alias2 <value>")));
+    QVERIFY(help.contains(QStringLiteral("Alias option")));
 
-    const Help::Options availableOptions = help.value("Available options");
-    QVERIFY(availableOptions.contains("-helpOption <v>"));
-    QVERIFY(availableOptions.contains("-helpFlag"));
-    QVERIFY(availableOptions.contains("-alias1 / -alias2 <value>"));
-    QCOMPARE(availableOptions.value("-helpOption <v>"), QString("Help option"));
-    QCOMPARE(availableOptions.value("-helpFlag"), QString("Help flag"));
-    QCOMPARE(availableOptions.value("-alias1 / -alias2 <value>"),
-             QString("Alias option"));
+    // the base options of the library are part of the help message too.
+    QVERIFY(help.contains(QStringLiteral("--verbose")));
+    QVERIFY(help.contains(QStringLiteral("--fileLog")));
 
-    // the help section of the used input options (the options that were
-    // used on the command line).
-    const Help::Section inputOptionsHelp = Params::getHelpOfInputOptions();
-    QVERIFY(inputOptionsHelp.contains("Information about using options"));
-
-    const Help::Options inputOptions =
-        inputOptionsHelp.value("Information about using options");
-    QVERIFY(inputOptions.contains("-helpOption <v>"));
-    QVERIFY(inputOptions.contains("-helpFlag"));
-    QCOMPARE(inputOptions.value("-helpOption <v>"), QString("Help option"));
-    QCOMPARE(inputOptions.value("-helpFlag"), QString("Help flag"));
+    // the help about the used input options (the options that were used
+    // on the command line) is generated with the helpText method as well.
+    const QString inputOptionsHelp = Params::getHelpOfInputOptions().simplified();
+    QVERIFY(inputOptionsHelp.contains(QStringLiteral("Options:")));
+    QVERIFY(inputOptionsHelp.contains(QStringLiteral("--helpOption <v>")));
+    QVERIFY(inputOptionsHelp.contains(QStringLiteral("--helpFlag")));
+    QVERIFY(!inputOptionsHelp.contains(QStringLiteral("--alias1")));
+    QVERIFY(!inputOptionsHelp.contains(QStringLiteral("--verbose")));
 }
 
 void OptionsParserTest::testContextDependentHelp() {
@@ -255,7 +262,8 @@ void OptionsParserTest::testContextDependentHelp() {
     // Qt QCommandLineParser documentation): the command line is parsed in
     // two steps - the first parse collects the command positional argument
     // and the second parse registers the command specific options and
-    // positional arguments and regenerates the context dependent help.
+    // positional arguments and regenerates the context dependent help
+    // message (the QCommandLineParser::helpText output of the new context).
 
     // the first context: only the "command" positional argument is known.
     const QList<QCommandLineOption> firstOptions{
@@ -276,12 +284,15 @@ void OptionsParserTest::testContextDependentHelp() {
     const QString command = args.isEmpty() ? QString() : args.first();
     QCOMPARE(command, QString("resize"));
 
-    // the help of the first context contains the "command" argument in the
-    // "Arguments" section (the Qt help "Arguments:" section equivalent).
-    const Help::Section firstHelp = Params::getHelp();
-    QVERIFY(firstHelp.contains("Arguments"));
-    QCOMPARE(firstHelp.value("Arguments").value("command"),
-             QString("The command to execute."));
+    // the help message of the first context contains the "command"
+    // argument in the "Arguments:" section of the Qt help text (the
+    // whitespace of the help text is normalized because the Qt helpText
+    // method can wrap the long lines).
+    const QString firstHelp = Params::getHelp().simplified();
+    QVERIFY(firstHelp.contains(QStringLiteral("Arguments:")));
+    QVERIFY(firstHelp.contains(QStringLiteral("command")));
+    QVERIFY(firstHelp.contains(QStringLiteral("The command to execute.")));
+    QVERIFY(!firstHelp.contains(QStringLiteral("resize [resize_options]")));
 
     // the second context: the "resize" command specific option and
     // positional argument (as in the Qt example).
@@ -301,26 +312,23 @@ void OptionsParserTest::testContextDependentHelp() {
                                 resizeOptions, resizeArg));
     QCOMPARE(Params::getArg("size"), QString("100"));
 
-    // the help of the second context is the context dependent help: the
-    // "resize" argument with the syntax placeholder and the resize option,
-    // the state of the first context is not leaked into the new one.
-    const Help::Section secondHelp = Params::getHelp();
-    QVERIFY(secondHelp.contains("Arguments"));
-
-    const Help::Options secondArgs = secondHelp.value("Arguments");
-    QVERIFY(secondArgs.contains("resize <resize [resize_options]>"));
-    QCOMPARE(secondArgs.value("resize <resize [resize_options]>"),
-             QString("Resize the object to a new size."));
-    QVERIFY(!secondArgs.contains("command"));
-
-    const Help::Options secondAvailableOptions = secondHelp.value("Available options");
-    QVERIFY(secondAvailableOptions.contains("-size <new_size>"));
-    QVERIFY(!secondAvailableOptions.contains("-myOption <v>"));
+    // the help message of the second context is the context dependent
+    // help: the "resize" argument with the syntax placeholder in the usage
+    // line and the "resize" option, the state of the first context is not
+    // leaked into the new one.
+    const QString secondHelp = Params::getHelp().simplified();
+    QVERIFY(secondHelp.contains(QStringLiteral("Arguments:")));
+    QVERIFY(secondHelp.contains(QStringLiteral("resize [resize_options]")));
+    QVERIFY(secondHelp.contains(QStringLiteral("Resize the object to a new size.")));
+    QVERIFY(!secondHelp.contains(QStringLiteral("The command to execute.")));
+    QVERIFY(secondHelp.contains(QStringLiteral("--size <new_size>")));
+    QVERIFY(!secondHelp.contains(QStringLiteral("--myOption")));
+    QVERIFY(secondHelp.contains(QStringLiteral("--verbose")));
 
     // the used input options of the first context are not leaked into the
     // help of the second context either.
-    const Help::Options secondInputOptions =
-        Params::getHelpOfInputOptions().value("Information about using options");
-    QVERIFY(secondInputOptions.contains("-size <new_size>"));
-    QVERIFY(!secondInputOptions.contains("-myOption <v>"));
+    const QString secondInputOptions = Params::getHelpOfInputOptions().simplified();
+    QVERIFY(secondInputOptions.contains(QStringLiteral("--size <new_size>")));
+    QVERIFY(secondInputOptions.contains(QStringLiteral("--verbose")));
+    QVERIFY(!secondInputOptions.contains(QStringLiteral("--myOption")));
 }

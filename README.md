@@ -66,9 +66,11 @@ of the Qt documentation):
   with the `Params::positionalArguments()` method (the
   `QCommandLineParser::positionalArguments` equivalent); they are stored in
   the params map with the empty value as before.
-- The registered positional arguments are shown in the "Arguments" section
-  of the generated help message (`Params::getHelp()`), like the "Arguments:"
-  section of the Qt help text.
+- The help message is generated with the Qt `QCommandLineParser::helpText()`
+  method: `Params::getHelp()` returns the complete help text of the current
+  parsing context (the usage line, the `Options:` section with all the
+  available options and the `Arguments:` section with the registered
+  positional arguments), exactly like the Qt help text.
 - The help message is context dependent: it is regenerated on every
   `parseParams` call, so the two step workflow of the Qt example (the first
   parse collects the command positional argument, the second parse adds the

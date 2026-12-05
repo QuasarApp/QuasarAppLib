@@ -53,8 +53,17 @@ private:
 
 testQuasarApp::testQuasarApp() {
 
-    int argc = 0;
-    char * argv[] = {nullptr};
+    // the QCoreApplication instance is created with a non empty arguments
+    // list: the Qt QCommandLineParser::helpText method reads the
+    // executable name from the QCoreApplication::arguments method for the
+    // usage line of the help text and it requires a non empty arguments
+    // list (the Params::getHelp message is generated with the helpText
+    // method). The QCoreApplication keeps the pointer to the argv array
+    // (it does not copy it), so the argc and the argv array have the
+    // static storage duration and stay alive for the whole test run.
+    static int argc = 1;
+    static char app_name[] = "QuasarAppLibTest";
+    static char *argv[] = {app_name, nullptr};
 
     _app = new QCoreApplication(argc, argv);
     QCoreApplication::setApplicationName("QuasarAppLibTest");

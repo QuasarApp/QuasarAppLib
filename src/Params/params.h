@@ -12,8 +12,8 @@
 #include <QVariant>
 #include <QCommandLineOption>
 #include <QList>
+#include <QString>
 #include "Core/quasarapp_global.h"
-#include "HelpData/helpdata.h"
 
 namespace QuasarAppUtils {
 
@@ -30,7 +30,7 @@ namespace QuasarAppUtils {
 struct QUASARAPPSHARED_EXPORT PositionalArgument {
     /// @brief name This is the name of the positional argument.
     QString name;
-    /// @brief description This is the description of the positional argument (shown in the "Arguments" help section).
+    /// @brief description This is the description of the positional argument (shown in the "Arguments:" section of the help message).
     QString description;
     /// @brief valueName This is the value name (the syntax) of the positional argument (the third argument of the Qt QCommandLineParser::addPositionalArgument method).
     QString valueName;
@@ -86,9 +86,11 @@ enum VerboseLvl {
  *  QuasarAppUtils::PositionalArgument struct, the Qt
  *  QCommandLineParser::addPositionalArgument equivalent), the parsed positional
  *  arguments are available in the command line order with the
- *  Params::positionalArguments method and the generated help
- *  (Params::getHelp) contains an "Arguments" section for the registered
- *  positional arguments. The context dependent help workflow of the Qt
+ *  Params::positionalArguments method and the help message (generated with
+ *  the Qt QCommandLineParser::helpText method, returned by the
+ *  Params::getHelp method) contains the "Arguments:" section with the
+ *  registered positional arguments, like the Qt help text. The context
+ *  dependent help workflow of the Qt
  *  example is supported by calling parseParams again with the command
  *  specific options and positional arguments: the help is regenerated
  *  for the new context on every parseParams call.
@@ -146,7 +148,7 @@ public:
      *  arguments for parse. The positional arguments are described with the
      *  QuasarAppUtils::PositionalArgument struct (the Qt
      *  QCommandLineParser::addPositionalArgument equivalent) and are shown
-     *  in the "Arguments" section of the generated help message. The parsed
+     *  in the "Arguments:" section of the help message generated with the QCommandLineParser::helpText method. The parsed
      *  positional arguments are available in the command line order with
      *  the Params::positionalArguments method.
      * @return true if all arguments read successful else false.
@@ -169,7 +171,7 @@ public:
      *  arguments for parse. The positional arguments are described with the
      *  QuasarAppUtils::PositionalArgument struct (the Qt
      *  QCommandLineParser::addPositionalArgument equivalent) and are shown
-     *  in the "Arguments" section of the generated help message. The parsed
+     *  in the "Arguments:" section of the help message generated with the QCommandLineParser::helpText method. The parsed
      *  positional arguments are available in the command line order with
      *  the Params::positionalArguments method.
      * @return true if all arguments read successful else false.
@@ -191,7 +193,7 @@ public:
      *  arguments for parse. The positional arguments are described with the
      *  QuasarAppUtils::PositionalArgument struct (the Qt
      *  QCommandLineParser::addPositionalArgument equivalent) and are shown
-     *  in the "Arguments" section of the generated help message. The parsed
+     *  in the "Arguments:" section of the help message generated with the QCommandLineParser::helpText method. The parsed
      *  positional arguments are available in the command line order with
      *  the Params::positionalArguments method.
      * @return true if all arguments read successful else false.
@@ -296,17 +298,29 @@ public:
     static void showHelpForInputOptions();
 
     /**
-     * @brief getHelpOfInputOptions This method return help abut input options only. Except help and h options.
-     * @return help abut input options only. Except help and h options.
+     * @brief getHelpOfInputOptions This method returns the help message
+     *  about the options that were used on the command line. The help is
+     *  generated with the Qt QCommandLineParser::helpText method: the
+     *  complete help information of the used options (the usage line and
+     *  the "Options:" section).
+     * @note Before using of this method invoke the parseParams method. This is needed for generate the help message.
+     * @return the help message about the used input options; an empty
+     *  string if no options were used on the command line.
      */
-    static Help::Section getHelpOfInputOptions();
+    static QString getHelpOfInputOptions();
 
     /**
-     * @brief getHelp This method return options help page.
+     * @brief getHelp This method returns the complete help message of the
+     *  current parsing context, generated with the Qt
+     *  QCommandLineParser::helpText method: the usage line, the "Options:"
+     *  section with all the available options and the "Arguments:" section
+     *  with the registered positional arguments (the help text of the Qt
+     *  way of the command line parsing).
      * @note Before using of this method invoke the parseParams method. This is needed for generate the help message.
-     * @return help of available options.
+     * @return the complete help message of the last parseParams call; an
+     *  empty string if the parseParams method was not called.
      */
-    static const Help::Section& getHelp();
+    static QString getHelp();
 
     /**
      * @brief getUserParamsMap This method return const reference to the parsed arguments map.
@@ -366,29 +380,6 @@ private:
                                             const QList<PositionalArgument> &positionalArguments);
 
     /**
-     * @brief optionsToHelp This is a private method for converting the list
-     * of the available options into the help options map. The key of the
-     * help line is the option name(s) with the value name (placeholder) and
-     * the value of the help line is the description of the option.
-     * @param options This is the list of the options for conversion.
-     * @return the Help::Options map of the converted options.
-     */
-    static Help::Options optionsToHelp(const QList<QCommandLineOption> &options);
-
-    /**
-     * @brief positionalArgumentsToHelp This is a private method for
-     * converting the list of the available positional arguments into the
-     * help options map of the "Arguments" help section. The key of the help
-     * line is the positional argument name with the value name (syntax) and
-     * the value of the help line is the description of the positional
-     * argument (the Qt QCommandLineParser help "Arguments:" section
-     * equivalent).
-     * @param args This is the list of the positional arguments for conversion.
-     * @return the Help::Options map of the converted positional arguments.
-     */
-    static Help::Options positionalArgumentsToHelp(const QList<PositionalArgument> &args);
-
-    /**
      * @brief Traverse @a params and output its content (all the working
      *    options) to stdout in the form of option-value groups at the
      *    debug verbose level (-verbose 3).
@@ -404,8 +395,8 @@ private:
     /// @brief parsedPositionalArguments This is the static list of the positional arguments of the last parseParams call in the command line order.
     static QStringList parsedPositionalArguments;
 
-    /// @brief userHelp This is the static help section generated from the available input options.
-    static Help::Section userHelp;
+    /// @brief userHelpText This is the static help message of the current parsing context, generated with the Qt QCommandLineParser::helpText method in the parseWithQCommandLineParser method.
+    static QString userHelpText;
 
     /// @brief appPath This is the static path of the current executable file.
     static QString appPath;
