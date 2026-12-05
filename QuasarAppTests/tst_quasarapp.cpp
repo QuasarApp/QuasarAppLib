@@ -10,6 +10,7 @@
 #include "globalUtilsTest.h"
 #include "localesTest.h"
 #include "paramsTest.h"
+#include "optionsParserTest.h"
 #include "settingsTest.h"
 #include "configTest.h"
 
@@ -36,6 +37,7 @@ private slots:
 
     TestCase(globalUtilsTest, GlobalUtilsTest);
     TestCase(paramsTest, ParamsTest);
+    TestCase(optionsParserTest, OptionsParserTest);
     TestCase(settingsTest, SettingsTest);
     TestCase(localesTest, LocalesTest);
     TestCase(configTest, ConfigTest);
