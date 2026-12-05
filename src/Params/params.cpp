@@ -31,6 +31,7 @@ QString Params::appPath = "";
 QString Params::appName = "";
 Help::Section Params::userHelp = {};
 QList<QCommandLineOption> Params::inputOptions = {};
+QStringList Params::parsedPositionalArguments = {};
 
 
 bool Params::isEndable(const QString& key) {
@@ -115,8 +116,14 @@ const QMap<QString, QString>& Params::getUserParamsMap() {
     return params;
 }
 
+QStringList Params::positionalArguments() {
+    return parsedPositionalArguments;
+}
+
 void Params::clearParsedData() {
     params.clear();
+    inputOptions.clear();
+    parsedPositionalArguments.clear();
     appPath = "";
     appName = "";
 }
@@ -175,10 +182,40 @@ Help::Options Params::optionsToHelp(const QList<QCommandLineOption> &options) {
     return help;
 }
 
+Help::Options Params::positionalArgumentsToHelp(const QList<PositionalArgument> &args) {
+    // The Qt QCommandLineParser shows the registered positional arguments in
+    // the "Arguments:" section of the help text (the name and the
+    // description). The same key format as the options is used here: the
+    // name with the value name (syntax) placeholder.
+    Help::Options help;
+    for (const PositionalArgument &arg : args) {
+        if (arg.name.isEmpty())
+            continue;
+
+        QString key = arg.name;
+        if (!arg.valueName.isEmpty())
+            key += " <" + arg.valueName + '>';
+
+        help.insert(key, arg.description);
+    }
+
+    return help;
+}
+
 bool Params::parseWithQCommandLineParser(const QStringList &paramsArray,
-                                         const QList<QCommandLineOption> &availableOptions) {
+                                         const QList<QCommandLineOption> &availableOptions,
+                                         const QList<PositionalArgument> &positionalArguments) {
 
     QCommandLineParser parser;
+
+    // The registered positional arguments are passed to the parser as they
+    // are (the Qt QCommandLineParser::addPositionalArgument equivalent):
+    // they are collected by the parser in the command line order and are
+    // shown in the help message of the parser.
+    for (const PositionalArgument &positionalArgument : positionalArguments)
+        parser.addPositionalArgument(positionalArgument.name,
+                                     positionalArgument.description,
+                                     positionalArgument.valueName);
 
     // The QCommandLineParser keeps the added options as pointers, so the
     // QCommandLineOption objects are stored in a local deque that stays
@@ -280,29 +317,42 @@ bool Params::parseWithQCommandLineParser(const QStringList &paramsArray,
         inputOptions.append(*option);
     }
 
-    // The positional arguments are stored with the empty value.
-    for (const QString &positionalArgument : parser.positionalArguments())
+    // The positional arguments are stored in the command line order (the
+    // Qt QCommandLineParser::positionalArguments equivalent) and with the
+    // empty value in the params map.
+    parsedPositionalArguments = parser.positionalArguments();
+    for (const QString &positionalArgument : std::as_const(parsedPositionalArguments))
         params[positionalArgument] = QString();
 
     return true;
 }
 
-bool Params::parseParams(const int argc, const char *argv[], const QList<QCommandLineOption>& options) {
+bool Params::parseParams(const int argc, const char *argv[], const QList<QCommandLineOption>& options,
+                         const QList<PositionalArgument>& positionalArguments) {
 
     QStringList params;
     for (int i = 1; i < argc; i++) {
         params.push_back(argv[i]);
     }
 
-    return parseParams(params, options);
+    return parseParams(params, options, positionalArguments);
 }
 
-bool Params::parseParams(int argc, char *argv[], const QList<QCommandLineOption>& options) {
-    return parseParams(argc, const_cast<const char**>(argv), options);
+bool Params::parseParams(int argc, char *argv[], const QList<QCommandLineOption>& options,
+                         const QList<PositionalArgument>& positionalArguments) {
+    return parseParams(argc, const_cast<const char**>(argv), options, positionalArguments);
 }
 
-bool Params::parseParams(const QStringList &paramsArray, const QList<QCommandLineOption> &options) {
+bool Params::parseParams(const QStringList &paramsArray, const QList<QCommandLineOption> &options,
+                         const QList<PositionalArgument> &positionalArguments) {
+    // The parsed data of the previous parseParams call is dropped: the
+    // context dependent help workflow of the Qt QCommandLineParser example
+    // parses the command line more than once (the first parse collects the
+    // command, the second parse adds the command specific options) and the
+    // parsed state of the old context must not leak into the new one.
     params.clear();
+    inputOptions.clear();
+    parsedPositionalArguments.clear();
 
     // The available options are the union of the user options and the
     // QuasarAppLib base options. The help message is generated from this
@@ -313,6 +363,13 @@ bool Params::parseParams(const QStringList &paramsArray, const QList<QCommandLin
 
     userHelp.clear();
     userHelp.insert(QStringLiteral("Available options"), optionsToHelp(availableOptions));
+
+    // The registered positional arguments are shown in the "Arguments" help
+    // section (the Qt QCommandLineParser help "Arguments:" section
+    // equivalent), so the help message is context dependent: it is
+    // regenerated on every parseParams call for the current context.
+    if (!positionalArguments.isEmpty())
+        userHelp.insert(QStringLiteral("Arguments"), positionalArgumentsToHelp(positionalArguments));
 
 #ifdef Q_OS_WIN
     char buffer[MAX_PATH];
@@ -352,7 +409,7 @@ bool Params::parseParams(const QStringList &paramsArray, const QList<QCommandLin
         return false;
     }
 
-    if (!parseWithQCommandLineParser(paramsArray, availableOptions)) {
+    if (!parseWithQCommandLineParser(paramsArray, availableOptions, positionalArguments)) {
         return false;
     }
 

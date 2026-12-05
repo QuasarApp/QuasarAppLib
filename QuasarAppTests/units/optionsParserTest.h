@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018-2026 QuasarApp.
+ * Copyright (C) 2018-2027 QuasarApp.
  * Distributed under the lgplv3 software license, see the accompanying
  * Everyone is permitted to copy and distribute verbatim copies
  * of this license document, but changing it is not allowed.
@@ -47,6 +47,9 @@ protected:
     void testAvailableArgumentsOptions();
     // the help generation from the QCommandLineOption list.
     void testHelpGeneration();
+    // the context dependent help workflow of the Qt QCommandLineParser
+    // helpText example (the two step parsing with the positional arguments).
+    void testContextDependentHelp();
 
 };
 

@@ -52,6 +52,49 @@ the standard Qt `QCommandLineOption` class:
   are no longer supported, and the option `example` string is no longer a
   part of the generated help message.
 
+### The Qt way of the command line parsing: positional arguments and the context dependent help
+
+The `QuasarAppUtils::Params` class fully supports the standard Qt way of
+the command line parsing (the `QCommandLineParser` workflow, see the
+[helpText example](https://doc.qt.io/qt-6/qcommandlineparser.html#helpText)
+of the Qt documentation):
+
+- The `parseParams(...)` methods take an optional list of the positional
+  argument descriptions (the `QuasarAppUtils::PositionalArgument` struct,
+  the Qt `QCommandLineParser::addPositionalArgument` equivalent).
+- The parsed positional arguments are available in the command line order
+  with the `Params::positionalArguments()` method (the
+  `QCommandLineParser::positionalArguments` equivalent); they are stored in
+  the params map with the empty value as before.
+- The registered positional arguments are shown in the "Arguments" section
+  of the generated help message (`Params::getHelp()`), like the "Arguments:"
+  section of the Qt help text.
+- The help message is context dependent: it is regenerated on every
+  `parseParams` call, so the two step workflow of the Qt example (the first
+  parse collects the command positional argument, the second parse adds the
+  command specific options and positional arguments) works the same way as
+  with the raw `QCommandLineParser`.
+
+```cpp
+// the first context: only the "command" positional argument is known.
+const QList<QuasarAppUtils::PositionalArgument> commandArg{
+    {"command", "The command to execute.", QString()}};
+QuasarAppUtils::Params::parseParams(QStringList{"resize"}, {}, commandArg);
+
+const QStringList args = QuasarAppUtils::Params::positionalArguments();
+const QString command = args.isEmpty() ? QString() : args.first();
+if (command == "resize") {
+    // the second context: the resize specific option and argument,
+    // the help is regenerated for the new context.
+    const QList<QCommandLineOption> resizeOptions{
+        QCommandLineOption("size", "New size.", "new_size")};
+    const QList<QuasarAppUtils::PositionalArgument> resizeArg{
+        {"resize", "Resize the object to a new size.", "resize [resize_options]"}};
+    QuasarAppUtils::Params::parseParams(QStringList{"resize", "-size", "100"},
+                                        resizeOptions, resizeArg);
+}
+```
+
 
 ## Build
 

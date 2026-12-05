@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018-2026 QuasarApp.
+ * Copyright (C) 2018-2027 QuasarApp.
  * Distributed under the lgplv3 software license, see the accompanying
  * Everyone is permitted to copy and distribute verbatim copies
  * of this license document, but changing it is not allowed.
@@ -24,6 +24,7 @@ void OptionsParserTest::test() {
     testPositionalArgumentsAndDoubleDash();
     testAvailableArgumentsOptions();
     testHelpGeneration();
+    testContextDependentHelp();
 }
 
 void OptionsParserTest::testValueOptionForms() {
@@ -167,12 +168,18 @@ void OptionsParserTest::testPositionalArgumentsAndDoubleDash() {
     QVERIFY(Params::isEndable("third"));
     QCOMPARE(Params::size(), 3);
 
+    // the parsed positional arguments are returned in the command line
+    // order (the Qt QCommandLineParser::positionalArguments equivalent),
+    // even if they are not registered with a description.
+    QCOMPARE(Params::positionalArguments(), (QStringList{"first", "-second", "third"}));
+
     // the positional arguments and the options can be mixed.
     QVERIFY(Params::parseParams(QStringList{"pos1", "-verbose", "2", "--", "-pos2"}));
     QCOMPARE(Params::getArg("verbose"), QString("2"));
     QVERIFY(Params::isEndable("pos1"));
     QVERIFY(Params::isEndable("-pos2"));
     QCOMPARE(Params::size(), 3);
+    QCOMPARE(Params::positionalArguments(), (QStringList{"pos1", "-pos2"}));
 }
 
 void OptionsParserTest::testAvailableArgumentsOptions() {
@@ -241,4 +248,79 @@ void OptionsParserTest::testHelpGeneration() {
     QVERIFY(inputOptions.contains("-helpFlag"));
     QCOMPARE(inputOptions.value("-helpOption <v>"), QString("Help option"));
     QCOMPARE(inputOptions.value("-helpFlag"), QString("Help flag"));
+}
+
+void OptionsParserTest::testContextDependentHelp() {
+    // the Qt way of the context dependent help (the helpText example of the
+    // Qt QCommandLineParser documentation): the command line is parsed in
+    // two steps - the first parse collects the command positional argument
+    // and the second parse registers the command specific options and
+    // positional arguments and regenerates the context dependent help.
+
+    // the first context: only the "command" positional argument is known.
+    const QList<QCommandLineOption> firstOptions{
+        QCommandLineOption(QStringLiteral("myOption"),
+                           QStringLiteral("v"),
+                           QStringLiteral("First context option"))};
+    const QList<PositionalArgument> commandArg{
+        {QStringLiteral("command"), QStringLiteral("The command to execute."), QString()}};
+
+    QVERIFY(Params::parseParams(QStringList{QStringLiteral("resize"),
+                                            QStringLiteral("-myOption"),
+                                            QStringLiteral("first")},
+                                firstOptions, commandArg));
+
+    // the parsed positional arguments are available in the command line
+    // order, so the command can be selected as in the Qt example.
+    const QStringList args = Params::positionalArguments();
+    const QString command = args.isEmpty() ? QString() : args.first();
+    QCOMPARE(command, QString("resize"));
+
+    // the help of the first context contains the "command" argument in the
+    // "Arguments" section (the Qt help "Arguments:" section equivalent).
+    const Help::Section firstHelp = Params::getHelp();
+    QVERIFY(firstHelp.contains("Arguments"));
+    QCOMPARE(firstHelp.value("Arguments").value("command"),
+             QString("The command to execute."));
+
+    // the second context: the "resize" command specific option and
+    // positional argument (as in the Qt example).
+    const QList<QCommandLineOption> resizeOptions{
+        QCommandLineOption(QStringLiteral("size"),
+                           QStringLiteral("New size."),
+                           QStringLiteral("new_size"))};
+    const QList<PositionalArgument> resizeArg{
+        {QStringLiteral("resize"), QStringLiteral("Resize the object to a new size."),
+         QStringLiteral("resize [resize_options]")}};
+
+    QVERIFY(Params::parseParams(QStringList{QStringLiteral("resize"),
+                                            QStringLiteral("-size"),
+                                            QStringLiteral("100"),
+                                            QStringLiteral("-verbose"),
+                                            QStringLiteral("2")},
+                                resizeOptions, resizeArg));
+    QCOMPARE(Params::getArg("size"), QString("100"));
+
+    // the help of the second context is the context dependent help: the
+    // "resize" argument with the syntax placeholder and the resize option,
+    // the state of the first context is not leaked into the new one.
+    const Help::Section secondHelp = Params::getHelp();
+    QVERIFY(secondHelp.contains("Arguments"));
+
+    const Help::Options secondArgs = secondHelp.value("Arguments");
+    QVERIFY(secondArgs.contains("resize <resize [resize_options]>"));
+    QCOMPARE(secondArgs.value("resize <resize [resize_options]>"),
+             QString("Resize the object to a new size."));
+    QVERIFY(!secondArgs.contains("command"));
+
+    const Help::Options secondAvailableOptions = secondHelp.value("Available options");
+    QVERIFY(secondAvailableOptions.contains("-size <new_size>"));
+    QVERIFY(!secondAvailableOptions.contains("-myOption <v>"));
+
+    // the used input options of the first context are not leaked into the
+    // help of the second context either.
+    const Help::Options secondInputOptions =
+        Params::getHelpOfInputOptions().value("Information about using options");
+    QVERIFY(secondInputOptions.contains("-size <new_size>"));
+    QVERIFY(!secondInputOptions.contains("-myOption <v>"));
 }
