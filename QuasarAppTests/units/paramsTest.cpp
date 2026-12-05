@@ -8,6 +8,7 @@
 #include "paramsTest.h"
 
 #include <QStringList>
+#include <QCommandLineOption>
 
 #include <Params/params.h>
 
@@ -17,8 +18,7 @@ void ParamsTest::test() {
     testVerboseParsing();
     testCustomOptions();
     testMissingValue();
-    testDeprecatedOption();
-    testRemovedOption();
+    testFlagOption();
     testSetGetArg();
     testSetEnable();
     testAvailableArguments();
@@ -53,8 +53,13 @@ void ParamsTest::testVerboseParsing() {
 }
 
 void ParamsTest::testCustomOptions() {
-    OptionsDataList options{{"Test Options",
-                             OptionData{{"-myOption"}, "(value)", "Test option"}}};
+    // The available options are described with the standard Qt
+    // QCommandLineOption class (issue #85: the QuasarAppUtils::OptionData
+    // class was removed from the library).
+    const QList<QCommandLineOption> options{
+        QCommandLineOption(QStringLiteral("myOption"),
+                           QStringLiteral("value"),
+                           QStringLiteral("Test option"))};
 
     QVERIFY(Params::parseParams(QStringList{"-myOption", "hello"}, options));
     QCOMPARE(Params::getArg("myOption"), QString("hello"));
@@ -70,25 +75,17 @@ void ParamsTest::testMissingValue() {
     QVERIFY(!Params::parseParams(QStringList{"-verbose"}));
 }
 
-void ParamsTest::testDeprecatedOption() {
-    OptionsDataList options{{"Test Options",
-                             OptionData{{"-depOption"}, "(value)",
-                                        "Deprecated option", "",
-                                        "This option is deprecated."}}};
+void ParamsTest::testFlagOption() {
+    // a QCommandLineOption without a value name is a boolean flag that
+    // takes no value (the OptionData arguments string of the removed
+    // OptionData class had no such distinction).
+    QCommandLineOption flagOption(QStringLiteral("flagOption"));
+    flagOption.setDescription(QStringLiteral("Flag option"));
 
-    // a deprecated option is still parsed successful.
-    QVERIFY(Params::parseParams(QStringList{"-depOption", "value"}, options));
-    QCOMPARE(Params::getArg("depOption"), QString("value"));
-}
-
-void ParamsTest::testRemovedOption() {
-    OptionsDataList options{{"Test Options",
-                             OptionData{{"-removedOption"}, "(value)",
-                                        "Removed option", "",
-                                        "This option was removed.", true}}};
-
-    // a removed option must make the parse fail.
-    QVERIFY(!Params::parseParams(QStringList{"-removedOption", "value"}, options));
+    QVERIFY(Params::parseParams(QStringList{"-flagOption"},
+                                QList<QCommandLineOption>{flagOption}));
+    QVERIFY(Params::isEndable("flagOption"));
+    QCOMPARE(Params::getArg("flagOption"), QString(""));
 }
 
 void ParamsTest::testSetGetArg() {
@@ -114,11 +111,15 @@ void ParamsTest::testAvailableArguments() {
 
     QStringList names;
     for (const auto &option : arguments) {
-        names.append(option.names());
+        // the QCommandLineOption names do not contain the leading dash.
+        const QStringList optionNames = option.names();
+        for (const QString &name : optionNames) {
+            names.append(name);
+        }
     }
 
-    QVERIFY(names.contains("-verbose"));
-    QVERIFY(names.contains("-fileLog"));
+    QVERIFY(names.contains("verbose"));
+    QVERIFY(names.contains("fileLog"));
 }
 
 void ParamsTest::testExecutablePath() {
@@ -135,10 +136,13 @@ void ParamsTest::testHelp() {
 
     // after parsing of user options the input options help section
     // must be available.
-    OptionsDataList options{{"Test Options",
-                             OptionData{{"-helpOption1"}, "(v)", "Option 1"}},
-                            {"Test Options",
-                             OptionData{{"-helpOption2"}, "(v)", "Option 2"}}};
+    const QList<QCommandLineOption> options{
+        QCommandLineOption(QStringLiteral("helpOption1"),
+                           QStringLiteral("v"),
+                           QStringLiteral("Option 1")),
+        QCommandLineOption(QStringLiteral("helpOption2"),
+                           QStringLiteral("v"),
+                           QStringLiteral("Option 2"))};
 
     QVERIFY(Params::parseParams(QStringList{"-helpOption1", "1", "-helpOption2", "2"}, options));
     QVERIFY(Params::getHelpOfInputOptions().size() > 0);
@@ -214,8 +218,10 @@ void ParamsTest::testParseParamsMissingValue() {
     QVERIFY(!Params::parseParams(QStringList{"-fileLog"}));
 
     // the user option without a value must fail as well.
-    OptionsDataList options{{"Test Options",
-                             OptionData{{"-myOption"}, "(value)", "Test option"}}};
+    const QList<QCommandLineOption> options{
+        QCommandLineOption(QStringLiteral("myOption"),
+                           QStringLiteral("value"),
+                           QStringLiteral("Test option"))};
     QVERIFY(!Params::parseParams(QStringList{"-myOption"}, options));
 }
 
@@ -246,14 +252,17 @@ void ParamsTest::testParseParamsDuplicateOption() {
 void ParamsTest::testParseParamsAliasNames() {
     // one option can have several names, each name is parsed to
     // its own key in the params map.
-    OptionsDataList options{{"Test Options",
-                             OptionData{{"-alias1", "-alias2"}, "(value)",
-                                        "Option with two names"}}};
+    const QCommandLineOption aliasOption(QStringList{QStringLiteral("alias1"),
+                                                     QStringLiteral("alias2")},
+                                         QStringLiteral("value"),
+                                         QStringLiteral("Option with two names"));
 
-    QVERIFY(Params::parseParams(QStringList{"-alias2", "value"}, options));
+    QVERIFY(Params::parseParams(QStringList{"-alias2", "value"},
+                                QList<QCommandLineOption>{aliasOption}));
     QCOMPARE(Params::getArg("alias2"), QString("value"));
 
-    QVERIFY(Params::parseParams(QStringList{"-alias1", "value2"}, options));
+    QVERIFY(Params::parseParams(QStringList{"-alias1", "value2"},
+                                QList<QCommandLineOption>{aliasOption}));
     QCOMPARE(Params::getArg("alias1"), QString("value2"));
 }
 

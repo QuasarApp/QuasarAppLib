@@ -29,8 +29,7 @@ protected:
     void testVerboseParsing();
     void testCustomOptions();
     void testMissingValue();
-    void testDeprecatedOption();
-    void testRemovedOption();
+    void testFlagOption();
     void testSetGetArg();
     void testSetEnable();
     void testAvailableArguments();

@@ -7,7 +7,7 @@
 
 #include "configTest.h"
 
-#include "OptionData/optiondata.h"
+#include <QCommandLineOption>
 #include "Params/params.h"
 #include "Settings/config.h"
 #include "Settings/settings.h"
@@ -22,19 +22,24 @@ using namespace QuasarAppUtils;
 namespace {
 /**
  * @brief configOptions This function returns the list of the test
- *  options for the Config constructor.
+ *  options for the Config constructor. The options are described with
+ *  the standard Qt QCommandLineOption class (issue #85: the
+ *  QuasarAppUtils::OptionData class was removed from the library).
  */
-OptionsDataList configOptions() {
-    OptionsDataList options;
-    options.insert("Config Test Options",
-                   OptionData{{"-testValue"}, "(value)", "The test value option"});
-    options.insert("Config Test Options",
-                   OptionData{{"-testInt"}, "(value)", "The test int option"});
-    options.insert("Config Test Options",
-                   OptionData{{"-testBool"}, "(value)", "The test bool option"});
-    options.insert("Config Test Options",
-                   OptionData{{"-testDouble"}, "(value)", "The test double option"});
-    return options;
+QList<QCommandLineOption> configOptions() {
+    return QList<QCommandLineOption>{
+        QCommandLineOption(QStringLiteral("testValue"),
+                           QStringLiteral("value"),
+                           QStringLiteral("The test value option")),
+        QCommandLineOption(QStringLiteral("testInt"),
+                           QStringLiteral("value"),
+                           QStringLiteral("The test int option")),
+        QCommandLineOption(QStringLiteral("testBool"),
+                           QStringLiteral("value"),
+                           QStringLiteral("The test bool option")),
+        QCommandLineOption(QStringLiteral("testDouble"),
+                           QStringLiteral("value"),
+                           QStringLiteral("The test double option"))};
 }
 
 /**
@@ -48,7 +53,7 @@ OptionsDataList configOptions() {
 class TestConfig: public Config
 {
 public:
-    TestConfig(int argc, const char* argv[], const OptionsDataList& options = {})
+    TestConfig(int argc, const char* argv[], const QList<QCommandLineOption>& options = {})
         : Config(argc, argv, options) {}
 
     QSettings* settings() { return getSettings(); }

@@ -23,14 +23,78 @@ QCoreApplication app(argc, argv);
 QCoreApplication::setApplicationName("MyApp");
 QCoreApplication::setOrganizationName("MyOrg");
 
-OptionsDataList options;
-options.insert("Base Options",
-               OptionData{{"-verbose"}, "(level 1 - 3)", "Shows debug log"});
+QList<QCommandLineOption> options;
+options.append(QCommandLineOption("verbose", "level", "Shows debug log"));
 
 QuasarAppUtils::Config config(argc, argv, options);
 
 // command line > config file > default value
 int level = config.getValue("verbose").toInt();
+```
+
+### Migration note: OptionData was removed (issue #85)
+
+The `QuasarAppUtils::OptionData` class and the `OptionsDataList` type were
+removed from the library. The command-line options are now described with
+the standard Qt `QCommandLineOption` class:
+
+- `QuasarAppUtils::Params::parseParams(...)` and the `Config` constructor
+  take a `QList<QCommandLineOption>` argument instead of an
+  `OptionsDataList`.
+- The option names in `QCommandLineOption` must not start with a dash
+  (`QCommandLineOption("verbose", ...)`); the QuasarApp single dash form
+  (`-verbose`) on the command line and the standard Qt double dash form
+  (`--verbose`) are both accepted.
+- An option without a value name (`QCommandLineOption("flag")`) is a
+  boolean flag that takes no value; an option with a value name
+  (`QCommandLineOption("file", "path", "The file")`) requires a value.
+- The `deprecatedMsg` / `removed` states of the removed `OptionData` class
+  are no longer supported, and the option `example` string is no longer a
+  part of the generated help message.
+
+### The Qt way of the command line parsing: positional arguments and the context dependent help
+
+The `QuasarAppUtils::Params` class fully supports the standard Qt way of
+the command line parsing (the `QCommandLineParser` workflow, see the
+[helpText example](https://doc.qt.io/qt-6/qcommandlineparser.html#helpText)
+of the Qt documentation):
+
+- The `parseParams(...)` methods take an optional list of the positional
+  argument descriptions (the `QuasarAppUtils::PositionalArgument` struct,
+  the Qt `QCommandLineParser::addPositionalArgument` equivalent).
+- The parsed positional arguments are available in the command line order
+  with the `Params::positionalArguments()` method (the
+  `QCommandLineParser::positionalArguments` equivalent); they are stored in
+  the params map with the empty value as before.
+- The help message is generated with the Qt `QCommandLineParser::helpText()`
+  method: `Params::getHelp()` returns the complete help text of the current
+  parsing context (the usage line, the `Options:` section with all the
+  available options and the `Arguments:` section with the registered
+  positional arguments), exactly like the Qt help text.
+- The help message is context dependent: it is regenerated on every
+  `parseParams` call, so the two step workflow of the Qt example (the first
+  parse collects the command positional argument, the second parse adds the
+  command specific options and positional arguments) works the same way as
+  with the raw `QCommandLineParser`.
+
+```cpp
+// the first context: only the "command" positional argument is known.
+const QList<QuasarAppUtils::PositionalArgument> commandArg{
+    {"command", "The command to execute.", QString()}};
+QuasarAppUtils::Params::parseParams(QStringList{"resize"}, {}, commandArg);
+
+const QStringList args = QuasarAppUtils::Params::positionalArguments();
+const QString command = args.isEmpty() ? QString() : args.first();
+if (command == "resize") {
+    // the second context: the resize specific option and argument,
+    // the help is regenerated for the new context.
+    const QList<QCommandLineOption> resizeOptions{
+        QCommandLineOption("size", "New size.", "new_size")};
+    const QList<QuasarAppUtils::PositionalArgument> resizeArg{
+        {"resize", "Resize the object to a new size.", "resize [resize_options]"}};
+    QuasarAppUtils::Params::parseParams(QStringList{"resize", "-size", "100"},
+                                        resizeOptions, resizeArg);
+}
 ```
 
 
@@ -58,7 +122,7 @@ The repository contains a unit test suite based on the Qt Test framework in
 the `QuasarAppTests/` directory (structure and naming follow the
 `HeartTests` suite of the `QuasarApp/Heart` repository): a single
 `QuasarAppTest` executable with per-module test classes in
-`QuasarAppTests/units/` (Params, Settings/ISettings, Locales, OptionData,
+`QuasarAppTests/units/` (Params, Settings/ISettings, Locales,
 GlobalUtils).
 
 The tests are registered with the QuasarApp CMake layer

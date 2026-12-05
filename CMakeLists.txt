@@ -56,7 +56,6 @@ file(GLOB SOURCE_CPP
     "src/Settings/*.cpp" "src/Settings/*.h"
     "src/Locales/*.cpp" "src/Locales/*.h"
     "src/HelpData/*.cpp" "src/HelpData/*.h"
-    "src/OptionData/*.cpp" "src/OptionData/*.h"
     "src/Utils/*.cpp" "src/Utils/*.h"
 )
 
