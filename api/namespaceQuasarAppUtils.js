@@ -1,15 +1,5 @@
 var namespaceQuasarAppUtils =
 [
-    [ "Help", "namespaceQuasarAppUtils_1_1Help.html", [
-      [ "Charters", "namespaceQuasarAppUtils_1_1Help.html#a4136d9e8bcaa85cad3aa547c0c408c31", null ],
-      [ "Options", "namespaceQuasarAppUtils_1_1Help.html#a837627ef694b1146a0f720b0b6a65f78", null ],
-      [ "Section", "namespaceQuasarAppUtils_1_1Help.html#aad74ff9b7dd8b3ef6fea0f9daacd6bdf", null ],
-      [ "print", "namespaceQuasarAppUtils_1_1Help.html#acdaee1ba04f4fa6261dc3be2699fde67", null ],
-      [ "print", "namespaceQuasarAppUtils_1_1Help.html#a9f9442358a2df5cdf95fcca598f65ce1", null ],
-      [ "print", "namespaceQuasarAppUtils_1_1Help.html#a15da21f5a49f047c57dc8d986a37d887", null ],
-      [ "setLineLength", "namespaceQuasarAppUtils_1_1Help.html#a6b2802f68ddd0838df61d8bb1759f259", null ],
-      [ "width", "namespaceQuasarAppUtils_1_1Help.html#abfcc863f23326dbd983525750cfbd128", null ]
-    ] ],
     [ "Config", "classQuasarAppUtils_1_1Config.html", "classQuasarAppUtils_1_1Config" ],
     [ "HumanReadableObject", "classQuasarAppUtils_1_1HumanReadableObject.html", "classQuasarAppUtils_1_1HumanReadableObject" ],
     [ "ISettings", "classQuasarAppUtils_1_1ISettings.html", "classQuasarAppUtils_1_1ISettings" ],

@@ -1,8 +1,0 @@
-<map id="QuasarAppUtils::Help::print" name="QuasarAppUtils::Help::print">
-<area shape="rect" id="Node000001" title=" " alt="" coords="214,40,374,85"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="326,25,315,21,294,19,275,21,263,25,258,31,259,41,254,38,253,30,259,21,273,15,294,13,317,16,331,25"/>
-<area shape="rect" id="Node000002" href="$namespaceQuasarAppUtils_1_1Help.html#acdaee1ba04f4fa6261dc3be2699fde67" title="print This method print a one options list." alt="" coords="5,5,166,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,47,166,44,166,38,201,46"/>
-<area shape="rect" id="Node000003" href="$namespaceQuasarAppUtils_1_1Help.html#a15da21f5a49f047c57dc8d986a37d887" title="print This method print all sections of the help." alt="" coords="5,75,166,119"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="196,79,167,86,166,81,201,78"/>
-</map>
