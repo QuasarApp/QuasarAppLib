@@ -19,7 +19,7 @@ the configuration of the public documentation site (MkDocs + GitHub Pages).
 
 | Path | Contents |
 |---|---|
-| top-level `*.cpp` / `*.h` | the `QuasarApp` utility library: locales, settings, params, helpdata, … |
+| top-level `*.cpp` / `*.h` | the `QuasarApp` utility library: locales, settings, params, … |
 | `CMake/` | the QuasarApp CMake layer (`QuasarApp.cmake`, `Version.cmake`, `QuasarAppCITargets.cmake`, `QtUtils.cmake`, …) — the `QuasarApp/CMake` submodule |
 | `res/` (+ `res.qrc`) | Doxygen stylesheet (`doxygen-material.css`) and translation `.qm` files, compiled into the library |
 | `Distro/` | package distribution directory (qif packages), created by CMake |
