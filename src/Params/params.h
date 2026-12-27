@@ -70,7 +70,13 @@ enum VerboseLvl {
  * @note The command line arguments are parsed with the QCommandLineParser class.
  *  The standard double dash option form ("--verbose 3") is supported as well,
  *  and the "--" argument ends the options parsing (everything after it is
- *  treated as a positional argument).
+ *  treated as a positional argument). The parser runs in the
+ *  QCommandLineParser::ParseAsLongOptions single dash word option mode (the
+ *  mode the Qt tools - uic, rcc - parse their arguments with): an unknown
+ *  single dash token is reported as the unknown option with the name the
+ *  user typed it ("-hos" -> "Unknown option 'hos'."), the compacted short
+ *  option form of the default Qt parsing mode is not accepted (the issue
+ *  #95 of mr.spawner).
  *
  * @note The QuasarAppUtils::OptionData class and the OptionsDataList type
  *  were removed from the library (issue #85). The available options are
@@ -364,7 +370,14 @@ private:
      * "--option value" and "--option=value" forms are supported, the "--"
      * argument ends the options parsing and the unknown options or the
      * missing option values fail the parsing with the QCommandLineParser
-     * error message. The parsed options and the positional arguments (stored
+     * error message. The parser runs in the
+     * QCommandLineParser::ParseAsLongOptions single dash word option mode
+     * (the mode the Qt tools - uic, rcc - parse their arguments with): an
+     * unknown single dash token is reported as the unknown option with the
+     * name the user typed it ("-hos" -> "Unknown option 'hos'."), the
+     * compacted short option form of the default Qt parsing mode ("-abc" is
+     * "-a -b -c") is not accepted (the issue #95 of mr.spawner). The parsed
+     * options and the positional arguments (stored
      * with the empty value) are stored in the static params map and the
      * positional arguments are stored in the command line order in the
      * parsedPositionalArguments list.

@@ -209,6 +209,19 @@ bool Params::parseWithQCommandLineParser(const QStringList &paramsArray,
 
     QCommandLineParser parser;
 
+    // The single dash word option mode of the Qt QCommandLineParser is the
+    // ParseAsLongOptions mode (the mode the Qt tools - uic, rcc - have
+    // always parsed their arguments with): a single dash token that is not
+    // the name of a registered option is the unknown option with the name
+    // the user typed it ("-hos" -> "Unknown option 'hos'."), it is not
+    // split into its characters by the default ParseAsCompactedShortOptions
+    // mode ("-abc" -> "Unknown options: b, c."). The unknown option error
+    // of the run is the native QCommandLineParser error text of the Qt
+    // library (the issue #95 mechanism of mr.spawner: the compacted short
+    // option mode named the mistyped single dash option with the character
+    // list of it).
+    parser.setSingleDashWordOptionMode(QCommandLineParser::ParseAsLongOptions);
+
     // The registered positional arguments are passed to the parser as they
     // are (the Qt QCommandLineParser::addPositionalArgument equivalent):
     // they are collected by the parser in the command line order and are

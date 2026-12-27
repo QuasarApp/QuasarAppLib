@@ -14,6 +14,25 @@
 
 using namespace QuasarAppUtils;
 
+namespace {
+
+// The message handler of the testParseParamsSingleDashUnknownOptionIsNamed
+// test: it collects the qCritical messages of the parseParams method (the
+// QCommandLineParser error text of the failed parse) into the buffer the
+// pointer names. QtMessageHandler is a function pointer type, so the
+// handler can not capture the buffer (a capturing lambda does not convert
+// to it).
+QString *capturedCriticalMessages = nullptr;
+
+void captureCriticalMessage(QtMsgType type, const QMessageLogContext &,
+                            const QString &message) {
+    if (type == QtCriticalMsg && capturedCriticalMessages != nullptr) {
+        *capturedCriticalMessages += message;
+    }
+}
+
+} // namespace
+
 void ParamsTest::test() {
     testVerboseParsing();
     testCustomOptions();
@@ -37,6 +56,7 @@ void ParamsTest::test() {
     testParseParamsDuplicateOption();
     testParseParamsAliasNames();
     testParseParamsEndOfOptions();
+    testParseParamsSingleDashUnknownOptionIsNamed();
 }
 
 void ParamsTest::testVerboseParsing() {
@@ -274,4 +294,71 @@ void ParamsTest::testParseParamsEndOfOptions() {
     QVERIFY(Params::isEndable("-second"));
     QVERIFY(Params::isEndable("third"));
     QCOMPARE(Params::size(), 3);
+}
+
+void ParamsTest::testParseParamsSingleDashUnknownOptionIsNamed() {
+    // The single dash word option mode of the QCommandLineParser is the
+    // ParseAsLongOptions mode (the mode the Qt tools - uic, rcc - parse
+    // their arguments with, issue #95 of mr.spawner): a single dash token
+    // that is not the name of a registered option is the unknown option
+    // with the name the user typed it, it is not split into its characters
+    // by the default ParseAsCompactedShortOptions mode. The unknown option
+    // error is the native QCommandLineParser error text of the Qt library.
+    const QList<QCommandLineOption> options{
+        QCommandLineOption(QStringList{QStringLiteral("m"), QStringLiteral("model")},
+                           QStringLiteral("name"),
+                           QStringLiteral("The model.")),
+        QCommandLineOption(QStringList{QStringLiteral("t"), QStringLiteral("task")},
+                           QStringLiteral("text"),
+                           QStringLiteral("The task."))};
+
+    // The message handler collects the QCommandLineParser error text the
+    // parseParams method reports with the qCritical message on the failed
+    // parse (the handler is restored right after the parse call).
+    QString criticalMessages;
+    capturedCriticalMessages = &criticalMessages;
+
+    // the unknown single dash option is reported with its own name (the
+    // "-hos" token is the unknown option "hos"), not with the character
+    // list of the compacted short option mode ("Unknown options: o, s.").
+    qInstallMessageHandler(captureCriticalMessage);
+    const bool hosParsed = Params::parseParams(QStringList{"-hos", "x"}, options);
+    qInstallMessageHandler(nullptr);
+    capturedCriticalMessages = nullptr;
+    QVERIFY(!hosParsed);
+    QVERIFY2(criticalMessages.contains(QLatin1String("Unknown option 'hos'.")),
+             qPrintable(QStringLiteral("The '-hos' token was not reported as the unknown "
+                                       "option 'hos': %1").arg(criticalMessages)));
+
+    // the two unknown options of the command line are listed by their
+    // names (the plural QCommandLineParser error text).
+    criticalMessages.clear();
+    capturedCriticalMessages = &criticalMessages;
+    qInstallMessageHandler(captureCriticalMessage);
+    const bool bothParsed = Params::parseParams(QStringList{"-hos", "-bogus2"}, options);
+    qInstallMessageHandler(nullptr);
+    capturedCriticalMessages = nullptr;
+    QVERIFY(!bothParsed);
+    QVERIFY2(criticalMessages.contains(QLatin1String("Unknown options: hos, bogus2.")),
+             qPrintable(QStringLiteral("The '-hos -bogus2' tokens were not reported as the "
+                                       "unknown options 'hos, bogus2': %1")
+                                    .arg(criticalMessages)));
+
+    // the compacted short option form is not an option of the run: the
+    // "-mfoo" token is the unknown option "mfoo" (in the default compacted
+    // short option mode it would be the "-m" option with the value "foo").
+    QVERIFY(!Params::parseParams(QStringList{"-mfoo"}, options));
+
+    // a multi character single dash typo is the unknown option it names
+    // ("taks" instead of "task"), not the "-t" option with the attached
+    // value "aks".
+    QVERIFY(!Params::parseParams(QStringList{"-taks", "fix the bug"}, options));
+
+    // the two value forms of an option and the short name keep working.
+    QVERIFY(Params::parseParams(QStringList{"-m", "foo"}, options));
+    QCOMPARE(Params::getArg("model"), QString("foo"));
+    QVERIFY(Params::parseParams(QStringList{"-m=foo"}, options));
+    QCOMPARE(Params::getArg("model"), QString("foo"));
+    QVERIFY(Params::parseParams(QStringList{"-t", "fix"}, options));
+    QCOMPARE(Params::getArg("task"), QString("fix"));
 }
