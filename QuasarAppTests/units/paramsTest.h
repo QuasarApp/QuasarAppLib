@@ -48,6 +48,7 @@ protected:
     void testParseParamsDuplicateOption();
     void testParseParamsAliasNames();
     void testParseParamsEndOfOptions();
+    void testParseParamsSingleDashUnknownOptionIsNamed();
 
 };
 
